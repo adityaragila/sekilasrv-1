@@ -12,7 +12,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 // menghubungkan halaman dengan database
 require_once '../../../database/koneksi.php';
 
-// mengembalikan editor ke halaman edit jika terjadi kesalahan
+// mengarahkan kembali ke halaman edit jika terjadi kesalahan
 function kembaliDenganError($id_detail_jasa, $id_kategori_jasa)
 {
     header(
@@ -23,19 +23,19 @@ function kembaliDenganError($id_detail_jasa, $id_kategori_jasa)
     exit;
 }
 
-// memeriksa metode request
+// memeriksa metode pengiriman data
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Akses tidak diizinkan.');
 }
 
-// mengambil identitas editor
+// mengambil id editor dari session
 $id_editor = $_SESSION['id_editor'];
 
-// mengambil id jasa dan kategori
+// mengambil id jasa dan id kategori jasa dari form
 $id_detail_jasa = (int) ($_POST['id_detail_jasa'] ?? 0);
 $id_kategori_jasa = (int) ($_POST['id_kategori_jasa'] ?? 0);
 
-// mengambil data input jasa
+// mengambil data nama, deskripsi, dan harga jasa
 $nama_jasa = trim($_POST['nama_jasa'] ?? '');
 $deskripsi = trim($_POST['deskripsi'] ?? '');
 
@@ -52,7 +52,7 @@ if (
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 
-// memeriksa kelengkapan data
+// memeriksa kelengkapan data jasa
 if (
     $id_detail_jasa <= 0 ||
     $id_kategori_jasa <= 0 ||
@@ -61,16 +61,17 @@ if (
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 
-// memeriksa format harga
+// memeriksa format harga agar tidak bernilai negatif
 if (preg_match('/^-\d+$/D', $harga)) {
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 
+// memeriksa format harga agar hanya berisi angka
 if (!preg_match('/^\d+$/D', $harga)) {
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 
-// memeriksa batas maksimum harga
+// memeriksa batas maksimum harga yang diperbolehkan
 $harga_normal = ltrim($harga, '0');
 
 if ($harga_normal === '') {
@@ -87,7 +88,7 @@ if (
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 
-// mengubah harga menjadi integer
+// mengubah harga menjadi tipe integer
 $harga_db = (int) $harga_normal;
 
 // mengambil data jasa berdasarkan kepemilikan editor
@@ -112,20 +113,20 @@ if (!$jasa) {
     die('Data jasa tidak ditemukan.');
 }
 
-// menyimpan path gambar lama
+// mengambil path gambar yang tersimpan sebelumnya
 $gambar_lama = $jasa['gambar_portofolio'];
 
-// memeriksa apakah editor mengunggah gambar baru
+// memeriksa apakah terdapat gambar baru yang diunggah
 $ada_gambar_baru = (
     isset($_FILES['gambar']) &&
     $_FILES['gambar']['error'] !== UPLOAD_ERR_NO_FILE
 );
 
-// menentukan lokasi folder upload dan path database
+// menentukan lokasi folder upload dan path penyimpanan database
 $folder_upload = __DIR__ . '/../../gambar_portofolio/';
 $folder_database = 'editor/gambar_portofolio/';
 
-// menyiapkan variabel gambar
+// menyiapkan variabel untuk proses upload gambar
 $tujuan = null;
 $path_database = $gambar_lama;
 $gambar_berhasil = false;
@@ -141,7 +142,7 @@ if ($ada_gambar_baru) {
         kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
     }
 
-    // memeriksa status upload
+    // memeriksa status upload gambar
     if ($_FILES['gambar']['error'] !== UPLOAD_ERR_OK) {
         kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
     }
@@ -151,10 +152,10 @@ if ($ada_gambar_baru) {
         kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
     }
 
-    // mengambil file sementara
+    // mengambil lokasi file sementara
     $tmp_file = $_FILES['gambar']['tmp_name'];
 
-    // memastikan file benar-benar berasal dari proses upload
+    // memastikan file berasal dari proses upload
     if (!is_uploaded_file($tmp_file)) {
         kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
     }
@@ -185,7 +186,7 @@ if ($ada_gambar_baru) {
     $ekstensi = $format[$mime];
     $nama_baru = bin2hex(random_bytes(16)) . '.' . $ekstensi;
 
-    // menentukan lokasi penyimpanan gambar
+    // menentukan lokasi penyimpanan gambar baru
     $tujuan = $folder_upload . $nama_baru;
     $path_database = $folder_database . $nama_baru;
 }
@@ -239,7 +240,7 @@ try {
         }
     }
 
-    // kembali ke dashboard detail jasa
+    // mengarahkan kembali ke dashboard detail jasa
     header(
         'Location: dashboard.php?id_kategori_jasa=' . $id_kategori_jasa
     );
@@ -261,7 +262,7 @@ try {
     // mencatat kesalahan ke log server
     error_log($e->getMessage());
 
-    // mengembalikan editor ke halaman edit
+    // mengarahkan kembali ke halaman edit
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 

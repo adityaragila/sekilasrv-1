@@ -19,18 +19,18 @@ session_start();
 
 <body>
 
-    <!-- container utama login -->
+    <!-- container utama halaman login -->
     <div class="login-container">
 
         <!-- pembungkus kartu login -->
         <div class="login-wrapper">
 
-            <!-- kartu login -->
+            <!-- kartu login editor -->
             <div class="login-card">
 
                 <h1>Login Editor</h1>
 
-                <!-- deskripsi halaman -->
+                <!-- deskripsi halaman login -->
                 <p class="subtitle">
                     Login untuk mengelola jasa
                 </p>
@@ -38,7 +38,7 @@ session_start();
                 <!-- form login editor -->
                 <form id="form-login" action="proses_login.php" method="POST">
 
-                    <!-- input username -->
+                    <!-- input username editor -->
                     <div class="form-group">
                         <input
                             type="text"
@@ -50,7 +50,7 @@ session_start();
                         >
                     </div>
 
-                    <!-- input password -->
+                    <!-- input password editor -->
                     <div class="form-group">
                         <input
                             type="password"
@@ -62,14 +62,14 @@ session_start();
                         >
                     </div>
 
-                    <!-- tombol login -->
+                    <!-- tombol untuk mengirim form login -->
                     <button type="submit" class="login-btn" id="tombol-login">
                         Login
                     </button>
 
                 </form>
 
-                <!-- pesan kesalahan login -->
+                <!-- tempat menampilkan pesan kesalahan login -->
                 <div class="error-message" id="pesan-error" style="display: none;"></div>
 
             </div>
@@ -78,7 +78,7 @@ session_start();
 
     </div>
 
-    <!-- proses login menggunakan javascript -->
+    <!-- menangani proses login menggunakan javascript -->
     <script>
         const formLogin = document.getElementById('form-login');
         const pesanError = document.getElementById('pesan-error');
@@ -90,7 +90,7 @@ session_start();
 
             pesanError.style.display = 'none';
             tombolLogin.disabled = true;
-            tombolLogin.textContent = 'Memproses...';
+            tombolLogin.textContent = 'Loading...';
 
             try {
                 // mengirim data login ke server

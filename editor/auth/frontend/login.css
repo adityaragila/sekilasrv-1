@@ -22,7 +22,7 @@ body {
     padding: 25px;
 }
 
-/* pembungkus halaman login */
+/* pembungkus kartu login */
 .login-wrapper {
     width: 100%;
     max-width: 450px;
@@ -47,7 +47,7 @@ body {
     text-align: center;
 }
 
-/* teks deskripsi di bawah judul */
+/* teks deskripsi halaman login */
 .subtitle {
     margin-bottom: 30px;
     color: #A0A5B1;
@@ -142,7 +142,7 @@ body {
     text-align: center;
 }
 
-/* responsive: smartphone */
+/* responsive untuk smartphone */
 @media (max-width: 600px) {
     .hero-container {
         padding: 20px 12px;
@@ -175,7 +175,7 @@ body {
     }
 }
 
-/* responsive: tablet */
+/* responsive untuk tablet */
 @media (max-width: 900px) {
     .hero-container {
         padding: 20px;

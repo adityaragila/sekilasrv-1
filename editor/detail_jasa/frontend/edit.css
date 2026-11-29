@@ -25,7 +25,7 @@ body {
     justify-content: center;
 }
 
-/* kartu form edit portofolio */
+/* kartu form edit jasa */
 .form-card {
     width: 100%;
     max-width: 520px;
@@ -36,7 +36,7 @@ body {
     padding: 25px;
 }
 
-/* jarak terakhir form */
+/* menghilangkan jarak pada kelompok input terakhir */
 .form-card form > .form-group:last-of-type {
     margin-bottom: 0;
 }
@@ -118,7 +118,7 @@ body {
     margin-bottom: 0;
 }
 
-/* kelompok upload gambar */
+/* kelompok upload gambar portofolio */
 .upload-group {
     display: flex;
     flex-direction: column;
@@ -126,7 +126,7 @@ body {
     gap: 8px;
 }
 
-/* sembunyikan input file bawaan */
+/* menyembunyikan input file bawaan */
 .form-group input[type="file"] {
     display: none;
 }
@@ -153,7 +153,7 @@ body {
     background: #0F65D4;
 }
 
-/* keterangan format gambar */
+/* keterangan format gambar yang dapat diunggah */
 .upload-info {
     display: block;
     margin-top: 0;
@@ -163,14 +163,14 @@ body {
     line-height: 1.5;
 }
 
-/* keterangan kecil di bawah input */
+/* keterangan tambahan di bawah input */
 .form-group small {
     color: #A0A5B1;
     font-size: 11px;
     line-height: 1.5;
 }
 
-/* baris nama dan harga jasa */
+/* baris input nama dan harga jasa */
 .form-row {
     display: grid;
     grid-template-columns: 1fr;
@@ -184,7 +184,7 @@ body {
     min-width: 0;
 }
 
-/* jarak gambar portofolio di form */
+/* jarak daftar gambar portofolio */
 .form-group .portfolio-list {
     margin-top: 4px;
 }
@@ -198,11 +198,11 @@ body {
     clear: both;
 }
 
-/* gambar preview pada form edit */
+/* gambar preview portofolio setelah dipilih */
 .preview-image {
     display: block;
     width: 100%;
-    max-width: 400px;
+    max-width: 300px;
     aspect-ratio: 16 / 9;
     object-fit: contain;
     background: #1E222B;
@@ -215,38 +215,82 @@ body {
     opacity: 0.85;
 }
 
-/* tampilan preview gambar */
+/* keterangan ketika gambar belum tersedia */
+#gambar-kosong {
+    color: #A0A5B1;
+    font-size: 12px;
+}
+
+/* tampilan lightbox untuk memperbesar gambar */
 .lightbox {
     display: none;
     position: fixed;
-    z-index: 9999;
     inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
     background: rgba(0, 0, 0, 0.9);
     justify-content: center;
     align-items: center;
-    padding: 40px;
+    padding: 20px;
 }
 
-/* pembungkus gambar */
+/* pembungkus gambar dan tombol x */
+.lightbox-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 95%;
+    max-height: 90%;
+    gap: 8px;
+}
+
+/* pembungkus gambar di dalam lightbox */
 .lightbox-content {
-    position: relative;
-    display: inline-block;
-    max-width: 90vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: calc(100% - 48px);
     max-height: 90vh;
 }
 
-/* gambar ukuran penuh */
+/* ukuran gambar di dalam lightbox */
 .lightbox-content img {
     display: block;
-    max-width: 90vw;
+    max-width: min(85vw, calc(95vw - 56px));
     max-height: 85vh;
     width: auto;
     height: auto;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 5px;
 }
 
-/* posisi tombol simpan form */
+/* tombol x di luar pojok kanan atas gambar */
+.lightbox-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #22262F;
+    color: #FFFFFF;
+    border: 1px solid #383D49;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lightbox-close:hover {
+    background: #D93636;
+    border-color: #D93636;
+}
+
+/* posisi tombol simpan perubahan jasa */
 .form-actions {
     display: flex;
     justify-content: flex-start;
@@ -254,7 +298,7 @@ body {
     margin-top: 15px;
 }
 
-/* tombol simpan */
+/* tombol simpan perubahan jasa */
 .submit-btn {
     border: none;
     background: #00AA13;
@@ -271,8 +315,15 @@ body {
     background: #008F10;
 }
 
+/* efek fokus tombol */
+button:focus-visible {
+    outline: 2px solid #1877F2;
+    outline-offset: 3px;
+}
+
 /* responsive: smartphone */
 @media (max-width: 600px) {
+
     .container {
         width: calc(100% - 24px);
         padding: 20px 0;
@@ -299,20 +350,35 @@ body {
         gap: 0;
     }
 
+    /* ukuran preview gambar pada smartphone */
     .preview-image {
         max-width: 100%;
     }
 
+    /* menyesuaikan lightbox pada smartphone */
     .lightbox {
-        padding: 15px;
+        padding: 10px;
+    }
+
+    .lightbox-wrapper {
+        max-width: 100%;
+        max-height: 100%;
+        gap: 6px;
+    }
+
+    .lightbox-close {
+        width: 36px;
+        height: 36px;
+        font-size: 27px;
     }
 
     .lightbox-content {
-        max-width: 100%;
+        max-width: calc(100% - 42px);
+        max-height: 100%;
     }
 
     .lightbox-content img {
-        max-width: 100%;
+        max-width: calc(100vw - 68px);
         max-height: 85vh;
     }
 }

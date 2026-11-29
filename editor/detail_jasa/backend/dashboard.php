@@ -18,11 +18,11 @@ function e($nilai)
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
 }
 
-// mengambil identitas editor dan kategori jasa
+// mengambil id editor dan id kategori jasa
 $id_editor = $_SESSION['id_editor'];
 $id_kategori_jasa = (int) ($_GET['id_kategori_jasa'] ?? 0);
 
-// memeriksa id kategori jasa
+// memeriksa validitas id kategori jasa
 if ($id_kategori_jasa <= 0) {
     die('Kategori jasa tidak valid.');
 }
@@ -32,19 +32,21 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-// memproses penyimpanan whatsapp dan instagram
+// memproses perubahan data kontak editor
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $csrf_token = $_POST['csrf_token'] ?? '';
 
-    // memeriksa token keamanan
+    // memeriksa validitas token keamanan
     if (!hash_equals($_SESSION['csrf_token'], $csrf_token)) {
         die('Token keamanan tidak valid.');
     }
 
     $aksi = $_POST['aksi'] ?? '';
 
-    // memproses perubahan nomor whatsapp
+    // memproses penyimpanan nomor whatsapp
     if ($aksi === 'whatsapp') {
+
         $no_wa = trim($_POST['no_wa'] ?? '');
 
         if (!preg_match('/^\+?[0-9]{8,15}$/', $no_wa)) {
@@ -60,8 +62,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $stmt->execute([$no_wa, $id_editor]);
 
-    // memproses perubahan username instagram
+    // memproses penyimpanan username instagram
     } elseif ($aksi === 'instagram') {
+
         $username_ig = ltrim(trim($_POST['username_ig'] ?? ''), '@');
 
         if (!preg_match('/^[A-Za-z0-9._]{1,30}$/', $username_ig)) {
@@ -78,12 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$username_ig, $id_editor]);
     }
 
-    // kembali ke dashboard setelah proses selesai
+    // mengarahkan kembali ke dashboard setelah penyimpanan
     header("Location: dashboard.php?id_kategori_jasa=$id_kategori_jasa");
     exit;
 }
 
-// mengambil data kategori jasa
+// mengambil nama kategori jasa
 $stmt = $pdo->prepare("
     SELECT nama_kategori
     FROM kategori_jasa
@@ -93,12 +96,12 @@ $stmt = $pdo->prepare("
 $stmt->execute([$id_kategori_jasa]);
 $kategori = $stmt->fetch(PDO::FETCH_ASSOC);
 
-// memeriksa keberadaan kategori
+// memeriksa keberadaan kategori jasa
 if (!$kategori) {
     die('Kategori jasa tidak ditemukan.');
 }
 
-// mengambil data kontak editor
+// mengambil nomor whatsapp dan username instagram editor
 $stmt = $pdo->prepare("
     SELECT no_wa, username_ig
     FROM editor
@@ -143,6 +146,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <html lang="id">
 
 <head>
+
     <!-- pengaturan dasar halaman -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -151,6 +155,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/dashboard.css">
+
 </head>
 
 <body>
@@ -158,13 +163,13 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- container utama halaman -->
     <div class="container">
 
-        <!-- pembungkus panel pengelolaan dan portofolio -->
+        <!-- pembungkus panel pengelolaan dan daftar jasa -->
         <div class="dashboard-layout">
 
-            <!-- panel pengelolaan di sebelah kiri -->
+            <!-- panel pengelolaan bagian atas -->
             <aside class="action-header">
 
-                <!-- header halaman -->
+                <!-- informasi halaman dan kategori jasa -->
                 <div class="page-header">
 
                     <h1>Kelola Detail Jasa</h1>
@@ -173,15 +178,15 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 </div>
 
-                <!-- tombol tambah portofolio -->
+                <!-- tombol untuk menambahkan jasa -->
                 <a
                     href="tambah.php?id_kategori_jasa=<?= $id_kategori_jasa ?>"
                     class="add-btn"
                 >
-                    Tambah Portofolio
+                    Tambah Jasa
                 </a>
 
-                <!-- form penyimpanan nomor whatsapp -->
+                <!-- form untuk menyimpan nomor whatsapp editor -->
                 <form method="POST" class="whatsapp-form">
 
                     <input
@@ -213,7 +218,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 </form>
 
-                <!-- form penyimpanan username instagram -->
+                <!-- form untuk menyimpan username instagram editor -->
                 <form method="POST" class="instagram-form">
 
                     <input
@@ -232,7 +237,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         type="text"
                         id="username_ig"
                         name="username_ig"
-                        placeholder="Username Instagram"
+                        placeholder="Username Instagram Editor"
                         value="<?= e($editor['username_ig'] ?? '') ?>"
                         maxlength="30"
                         required
@@ -244,7 +249,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 </form>
 
-                <!-- tombol melihat halaman customer -->
+                <!-- tombol untuk melihat halaman customer -->
                 <a
                     href="../../../customer/backend/detail_jasa.php?id_kategori_jasa=<?= $id_kategori_jasa ?>"
                     class="customer-btn"
@@ -254,7 +259,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     Cek Halaman Customer
                 </a>
 
-                <!-- tombol logout -->
+                <!-- tombol untuk keluar dari akun editor -->
                 <a
                     href="../../auth/backend/proses_logout.php"
                     class="logout-btn"
@@ -265,25 +270,25 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             </aside>
 
-            <!-- bagian daftar portofolio di sebelah kanan -->
+            <!-- bagian utama daftar jasa -->
             <main class="portfolio-content">
 
-                <!-- baris pencarian -->
+                <!-- kolom pencarian jasa -->
                 <div class="search-row">
 
                     <input
                         type="text"
                         id="search-input"
                         class="search-input"
-                        placeholder="🔍 Cari jasa berdasarkan nama jasa"
+                        placeholder="🔍 Cari nama jasa yang ingin dikelola"
                         autocomplete="off"
                     >
 
                 </div>
 
-                <!-- menampilkan pesan jika belum ada jasa -->
                 <?php if (empty($data_jasa)): ?>
 
+                    <!-- pesan jika belum ada jasa -->
                     <div class="empty-message" id="empty-message">
 
                         <h3>Belum ada detail jasa yang tersedia.</h3>
@@ -292,18 +297,29 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 <?php else: ?>
 
-                    <!-- daftar seluruh jasa -->
+                    <!-- pesan jika jasa tidak ditemukan -->
+                    <div
+                        class="empty-message"
+                        id="no-results"
+                        style="display: none;"
+                    >
+
+                        <h3>Jasa tidak ditemukan</h3>
+
+                    </div>
+
+                    <!-- daftar seluruh kartu jasa -->
                     <div class="service-list" id="service-list">
 
                         <?php foreach ($data_jasa as $jasa): ?>
 
-                            <!-- kartu detail jasa -->
+                            <!-- kartu informasi detail jasa -->
                             <div
                                 class="service-card"
                                 data-nama="<?= e($jasa['nama_jasa']) ?>"
                             >
 
-                                <!-- bagian gambar portofolio -->
+                                <!-- gambar portofolio jasa -->
                                 <div class="portfolio-section">
 
                                     <?php if (!empty($jasa['gambar_portofolio'])): ?>
@@ -327,36 +343,52 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                 </div>
 
-                                <!-- nama jasa -->
+                                <!-- menampilkan nama jasa -->
                                 <div class="service-header">
+
                                     <h3><?= e($jasa['nama_jasa']) ?></h3>
+
                                 </div>
 
-                                <!-- informasi detail jasa -->
+                                <!-- menampilkan informasi detail jasa -->
                                 <div class="service-info">
 
                                     <?php if (!empty(trim($jasa['deskripsi_jasa'] ?? ''))): ?>
 
                                         <p>
-                                            <strong>Deskripsi Jasa:</strong><br>
-                                            <?= nl2br(e($jasa['deskripsi_jasa'])) ?>
+
+                                            <button
+                                                type="button"
+                                                class="read-more-btn"
+                                                data-deskripsi="<?= e($jasa['deskripsi_jasa']) ?>"
+                                                onclick="bukaDeskripsi(this)"
+                                            >
+                                                Lihat Deskripsi Jasa
+                                            </button>
+
                                         </p>
 
                                     <?php endif; ?>
 
                                     <p>
+
                                         <strong>Harga Jasa:</strong><br>
+
                                         Rp <?= number_format((float) $jasa['harga_jasa'], 0, ',', '.') ?>
+
                                     </p>
 
                                     <p>
+
                                         <strong>Tanggal Upload:</strong><br>
+
                                         <?= e(date('d-m-Y', strtotime($jasa['tanggal_upload']))) ?>
+
                                     </p>
 
                                 </div>
 
-                                <!-- tombol edit dan hapus jasa -->
+                                <!-- tombol untuk mengedit dan menghapus jasa -->
                                 <div class="service-actions">
 
                                     <a
@@ -366,11 +398,11 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                         Edit
                                     </a>
 
-                                    <!-- form hapus portofolio -->
+                                    <!-- form untuk menghapus jasa -->
                                     <form
                                         action="proses_hapus.php"
                                         method="POST"
-                                        onsubmit="return confirm('Apakah anda ingin menghapus portofolio ini?')"
+                                        onsubmit="return confirm('Apakah anda ingin menghapus jasa ini?')"
                                     >
 
                                         <input
@@ -405,13 +437,6 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     </div>
 
-                    <!-- pesan jika hasil pencarian tidak ditemukan -->
-                    <div class="empty-message" id="no-results" style="display: none;">
-
-                        <h3>Jasa tidak ditemukan</h3>
-
-                    </div>
-
                 <?php endif; ?>
 
             </main>
@@ -420,61 +445,124 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     </div>
 
-    <!-- tampilan lightbox untuk memperbesar gambar -->
-    <div class="lightbox" id="lightbox" onclick="tutupGambar()">
+    <!-- popup untuk menampilkan deskripsi jasa secara lengkap -->
+    <div class="description-modal" id="description-modal">
 
-        <div class="lightbox-content" onclick="event.stopPropagation()">
+        <!-- pembungkus kotak deskripsi dan tombol tutup -->
+        <div class="description-modal-wrapper">
 
-            <img
-                src=""
-                alt=""
-                id="gambar-besar"
+            <!-- kotak isi deskripsi -->
+            <div class="description-modal-content">
+
+                <!-- judul popup deskripsi -->
+                <h2 class="description-modal-title">
+                    Deskripsi Jasa
+                </h2>
+
+                <!-- tempat menampilkan deskripsi lengkap -->
+                <div
+                    class="description-modal-body"
+                    id="deskripsi-lengkap"
+                ></div>
+
+            </div>
+
+            <!-- tombol untuk menutup popup deskripsi -->
+            <button
+                type="button"
+                class="description-modal-close"
+                onclick="tutupDeskripsi()"
+                aria-label="Tutup deskripsi"
             >
+                &times;
+            </button>
 
         </div>
 
     </div>
 
-    <!-- fitur pencarian dan lightbox -->
+    <!-- lightbox untuk menampilkan gambar dalam ukuran besar -->
+    <div class="lightbox" id="lightbox">
+
+        <!-- pembungkus gambar dan tombol tutup -->
+        <div class="lightbox-wrapper">
+
+            <!-- tempat menampilkan gambar yang diperbesar -->
+            <div class="lightbox-content">
+
+                <img
+                    src=""
+                    alt=""
+                    id="gambar-besar"
+                >
+
+            </div>
+
+            <!-- tombol untuk menutup lightbox -->
+            <button
+                type="button"
+                class="lightbox-close"
+                onclick="tutupGambar()"
+                aria-label="Tutup preview gambar"
+            >
+                &times;
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- fitur pencarian jasa, popup deskripsi, dan lightbox -->
     <script>
 
-        // mengambil elemen pencarian
+        // mengambil elemen yang digunakan untuk pencarian
         const searchInput = document.getElementById('search-input');
         const serviceCards = document.querySelectorAll('.service-card');
         const noResults = document.getElementById('no-results');
         const serviceList = document.getElementById('service-list');
 
-        // menjalankan fitur live search
-        if (searchInput) {
+        // menjalankan fitur pencarian jasa secara langsung
+        if (searchInput && serviceList && noResults) {
 
             searchInput.addEventListener('input', function () {
 
+                // mengambil kata kunci pencarian
                 const kataKunci = this.value.toLowerCase().trim();
+
+                // menghitung jumlah jasa yang ditemukan
                 let jumlahDitemukan = 0;
 
+                // memeriksa nama setiap jasa
                 serviceCards.forEach(function (card) {
 
                     const namaJasa = card.dataset.nama.toLowerCase();
 
                     if (namaJasa.includes(kataKunci)) {
-                        card.style.display = '';
+
+                        // menampilkan kartu jasa yang sesuai
+                        card.style.display = 'flex';
+
                         jumlahDitemukan++;
+
                     } else {
+
+                        // menyembunyikan kartu jasa yang tidak sesuai
                         card.style.display = 'none';
+
                     }
 
                 });
 
-                // menampilkan pesan jika hasil pencarian kosong
-                if (serviceCards.length > 0) {
+                // menampilkan pesan jika tidak ada jasa yang ditemukan
+                if (jumlahDitemukan === 0) {
 
-                    if (jumlahDitemukan === 0) {
-                        noResults.style.display = 'block';
-                        serviceList.style.display = 'none';
-                    } else {
-                        noResults.style.display = 'none';
-                        serviceList.style.display = 'grid';
-                    }
+                    serviceList.style.visibility = 'hidden';
+                    noResults.style.display = 'block';
+
+                } else {
+
+                    serviceList.style.visibility = 'visible';
+                    noResults.style.display = 'none';
 
                 }
 
@@ -482,27 +570,77 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         }
 
-        // mengatur lightbox gambar
+        // mengambil elemen popup deskripsi
+        const descriptionModal = document.getElementById('description-modal');
+        const deskripsiLengkap = document.getElementById('deskripsi-lengkap');
+
+        // menampilkan popup deskripsi jasa
+        function bukaDeskripsi(tombol) {
+
+            // mengambil isi deskripsi dari tombol
+            const deskripsi = tombol.dataset.deskripsi;
+
+            // menampilkan deskripsi lengkap
+            deskripsiLengkap.textContent = deskripsi;
+
+            // menampilkan popup deskripsi
+            descriptionModal.style.display = 'flex';
+
+            // mencegah halaman bergulir
+            document.body.style.overflow = 'hidden';
+
+        }
+
+        // menutup popup deskripsi melalui tombol x
+        function tutupDeskripsi() {
+
+            descriptionModal.style.display = 'none';
+
+            // mengaktifkan kembali halaman agar bisa bergulir
+            document.body.style.overflow = '';
+
+            // mengosongkan isi deskripsi popup
+            deskripsiLengkap.textContent = '';
+
+        }
+
+        // mengambil elemen lightbox dan gambar
         const lightbox = document.getElementById('lightbox');
         const gambarBesar = document.getElementById('gambar-besar');
 
-        // membuka gambar dalam ukuran besar
+        // menampilkan gambar dalam ukuran besar
         function bukaGambar(sumber) {
+
             gambarBesar.src = sumber;
             lightbox.style.display = 'flex';
+
+            // mencegah halaman bergulir
+            document.body.style.overflow = 'hidden';
+
         }
 
-        // menutup lightbox
+        // menutup tampilan gambar yang diperbesar
         function tutupGambar() {
+
             lightbox.style.display = 'none';
             gambarBesar.removeAttribute('src');
+
+            // mengaktifkan kembali halaman agar bisa bergulir
+            document.body.style.overflow = '';
+
         }
 
         // menutup lightbox menggunakan tombol escape
         document.addEventListener('keydown', function(event) {
+
             if (event.key === 'Escape') {
-                tutupGambar();
+
+                if (lightbox.style.display === 'flex') {
+                    tutupGambar();
+                }
+
             }
+
         });
 
     </script>

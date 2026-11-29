@@ -12,7 +12,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 // menghubungkan halaman dengan database
 require_once '../../../database/koneksi.php';
 
-// memeriksa metode request
+// memeriksa metode pengiriman data
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Akses tidak diizinkan.');
 }
@@ -27,14 +27,14 @@ if (
     exit('Permintaan tidak valid.');
 }
 
-// mengambil identitas editor
+// mengambil id editor dari session
 $id_editor = $_SESSION['id_editor'];
 
-// mengambil id jasa dan kategori
+// mengambil id jasa dan id kategori jasa dari form
 $id_detail_jasa = (int) ($_POST['id_detail_jasa'] ?? 0);
 $id_kategori_jasa = (int) ($_POST['id_kategori_jasa'] ?? 0);
 
-// memeriksa validitas id
+// memeriksa validitas id jasa dan id kategori jasa
 if ($id_detail_jasa <= 0 || $id_kategori_jasa <= 0) {
     exit('Data tidak valid.');
 }
@@ -61,7 +61,7 @@ if (!$jasa) {
     exit('Data jasa tidak ditemukan.');
 }
 
-// menyimpan path gambar sebelum data dihapus
+// mengambil path gambar sebelum data jasa dihapus
 $gambar = $jasa['gambar_portofolio'];
 
 try {
@@ -69,7 +69,7 @@ try {
     // memulai transaksi database
     $pdo->beginTransaction();
 
-    // menghapus data jasa milik editor
+    // menghapus data jasa berdasarkan kepemilikan editor
     $stmt = $pdo->prepare("
         DELETE FROM detail_jasa
         WHERE id_detail_jasa = ?
@@ -95,7 +95,7 @@ try {
         }
     }
 
-    // kembali ke dashboard detail jasa
+    // mengarahkan kembali ke dashboard detail jasa
     header(
         'Location: dashboard.php?id_kategori_jasa=' . $id_kategori_jasa
     );
@@ -112,7 +112,7 @@ try {
     // mencatat kesalahan ke log server
     error_log($e->getMessage());
 
-    // menampilkan pesan kegagalan
+    // menampilkan pesan jika penghapusan data gagal
     die('Gagal menghapus data jasa.');
 }
 

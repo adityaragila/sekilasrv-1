@@ -1,4 +1,5 @@
 <?php
+
 // memulai session editor
 session_start();
 
@@ -39,7 +40,7 @@ if (
 }
 
 try {
-    // memperbarui nama kategori di database
+    // memperbarui nama kategori jasa di database
     $query = $pdo->prepare(
         "UPDATE kategori_jasa
          SET nama_kategori = :nama_kategori
@@ -70,7 +71,7 @@ try {
         }
     }
 
-    // kembali ke halaman pengelolaan kategori
+    // kembali ke halaman pengelolaan kategori jasa
     header('Location: dashboard.php');
     exit;
 

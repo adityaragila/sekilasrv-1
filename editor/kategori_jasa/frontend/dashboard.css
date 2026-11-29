@@ -25,21 +25,21 @@ body {
     align-items: center;
 }
 
-/* container konten kategori */
+/* container konten kategori jasa */
 .content-container {
     width: 100%;
     max-width: 650px;
     margin: 0 auto;
 }
 
-/* container form */
+/* container form kategori jasa */
 .form-container {
     width: 100%;
     max-width: 450px;
     margin: 0 auto;
 }
 
-/* desain kartu kategori */
+/* kartu kategori jasa */
 .category-card {
     width: 100%;
     max-width: 650px;
@@ -47,6 +47,11 @@ body {
     background: #1E222B;
     border: 1px solid #383D49;
     border-radius: 12px;
+}
+
+/* mengurangi ruang bawah kartu saat kategori jasa tidak ditemukan */
+.category-card:has(#searchEmpty:not([hidden])) {
+    padding-bottom: 12px;
 }
 
 /* penyesuaian kartu pada halaman form */
@@ -143,7 +148,7 @@ a {
     border-color: #B92727;
 }
 
-/* kelompok input form */
+/* kelompok input form kategori jasa */
 .form-group {
     display: flex;
     align-items: stretch;
@@ -152,7 +157,7 @@ a {
     margin-bottom: 20px;
 }
 
-/* desain kolom input */
+/* kolom input form */
 .form-group input {
     flex: 1 1 0;
     min-width: 0;
@@ -178,7 +183,7 @@ a {
     border-color: #1877F2;
 }
 
-/* desain tombol submit */
+/* tombol submit form */
 .submit-btn {
     flex: 1 1 0;
     min-width: 0;
@@ -197,27 +202,73 @@ a {
     background: #0F65D4;
 }
 
-/* bagian daftar kategori */
+/* bagian daftar kategori jasa */
 .category-list {
     margin-top: 26px;
 }
 
-/* judul daftar kategori */
-.category-list h2 {
+/* susunan judul dan pencarian kategori jasa */
+.category-list-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
     margin-bottom: 16px;
+}
+
+/* judul daftar kategori jasa */
+.category-list-header h2 {
     color: #FFFFFF;
     font-size: 16px;
     font-weight: 600;
 }
 
-/* susunan daftar kategori */
+/* container pencarian kategori jasa */
+.search-container {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+/* kolom pencarian kategori jasa */
+.search-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #22262F;
+    border: 1px solid #383D49;
+    border-radius: 7px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* warna teks placeholder pencarian */
+.search-input::placeholder {
+    color: #777E8B;
+}
+
+/* efek fokus kolom pencarian */
+.search-input:focus {
+    border-color: #1877F2;
+}
+
+/* pesan kategori jasa tidak ditemukan */
+.search-empty {
+    width: 100%;
+    align-self: stretch;
+    margin-top: 4px;
+}
+
+/* susunan daftar kategori jasa */
 .category-items {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-/* desain item kategori */
+/* item kategori jasa */
 .category-item {
     display: flex;
     justify-content: space-between;
@@ -229,7 +280,7 @@ a {
     border-radius: 8px;
 }
 
-/* container informasi kategori */
+/* container informasi kategori jasa */
 .category-info {
     flex: 1;
     min-width: 0;
@@ -238,14 +289,14 @@ a {
     gap: 5px;
 }
 
-/* nomor kategori */
+/* nomor kategori jasa */
 .category-number {
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 500;
 }
 
-/* nama kategori */
+/* nama kategori jasa */
 .category-name {
     color: #F3F4F6;
     font-size: 15px;
@@ -253,7 +304,7 @@ a {
     overflow-wrap: anywhere;
 }
 
-/* container tombol aksi kategori */
+/* container tombol aksi kategori jasa */
 .category-actions {
     display: flex;
     align-items: center;
@@ -267,7 +318,7 @@ a {
     margin: 0;
 }
 
-/* pengaturan dasar tombol aksi kategori */
+/* pengaturan dasar tombol aksi kategori jasa */
 .manage-btn,
 .edit-btn,
 .delete-btn {
@@ -293,7 +344,7 @@ a {
     background: #008F10;
 }
 
-/* tombol edit kategori */
+/* tombol edit kategori jasa */
 .edit-btn {
     background: #F0C419;
     color: #171717;
@@ -304,7 +355,7 @@ a {
     background: #D9AF0F;
 }
 
-/* tombol hapus kategori */
+/* tombol hapus kategori jasa */
 .delete-btn {
     background: #D93636;
     color: white;
@@ -315,7 +366,7 @@ a {
     background: #B92727;
 }
 
-/* pesan ketika daftar kategori kosong */
+/* pesan ketika daftar kategori jasa kosong */
 .empty-message {
     padding: 20px;
     background: #22262F;
@@ -334,7 +385,7 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* responsive: tablet */
+/* penyesuaian tampilan tablet */
 @media (max-width: 900px) {
     .page-container {
         width: calc(100% - 40px);
@@ -342,7 +393,7 @@ a:focus-visible {
     }
 }
 
-/* responsive: smartphone */
+/* penyesuaian tampilan smartphone */
 @media (max-width: 600px) {
     .page-container {
         width: calc(100% - 24px);

@@ -1,4 +1,5 @@
 <?php
+
 // memulai session editor
 session_start();
 
@@ -20,6 +21,7 @@ $kategoriEdit = null;
 
 // memeriksa apakah halaman sedang dalam mode edit
 if ($id !== null) {
+
     if (!$id || $id < 1) {
         header('Location: dashboard.php');
         exit;
@@ -61,12 +63,15 @@ function e($nilai)
 {
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
 }
+
 ?>
 
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
+
+    <!-- pengaturan dasar halaman -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -74,14 +79,19 @@ function e($nilai)
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/dashboard.css">
+
 </head>
 
 <body>
+
+    <!-- container utama halaman -->
     <div class="page-container">
+
         <div class="content-container">
 
             <!-- tombol navigasi halaman -->
             <div class="top-actions">
+
                 <a
                     href="../../../customer/backend/kategori_jasa.php"
                     class="back-btn"
@@ -98,20 +108,25 @@ function e($nilai)
                 >
                     Logout
                 </a>
+
             </div>
 
-            <!-- kartu utama pengelolaan kategori -->
+            <!-- kartu utama pengelolaan kategori jasa -->
             <div class="category-card">
+
                 <div class="card-header">
+
                     <h1 class="title">Kelola Kategori Jasa</h1>
+
                 </div>
 
-                <!-- form edit kategori -->
+                <!-- form edit kategori jasa -->
                 <?php if ($modeEdit): ?>
 
                     <h2 class="form-title">Mengubah Nama Kategori</h2>
 
                     <form action="proses_edit.php" method="POST">
+
                         <input
                             type="hidden"
                             name="id_kategori_jasa"
@@ -119,6 +134,7 @@ function e($nilai)
                         >
 
                         <div class="form-group">
+
                             <input
                                 type="text"
                                 id="nama_kategori"
@@ -131,20 +147,24 @@ function e($nilai)
                             <button type="submit" class="submit-btn">
                                 Simpan Perubahan
                             </button>
+
                         </div>
+
                     </form>
 
                     <a href="dashboard.php" class="back-btn">
                         Batal Edit
                     </a>
 
-                <!-- form tambah kategori -->
+                <!-- form tambah kategori jasa -->
                 <?php else: ?>
 
                     <h2 class="form-title">Tambah Kategori Jasa</h2>
 
                     <form action="proses_tambah.php" method="POST">
+
                         <div class="form-group">
+
                             <input
                                 type="text"
                                 id="nama_kategori"
@@ -157,30 +177,59 @@ function e($nilai)
                             <button type="submit" class="submit-btn">
                                 Tambah
                             </button>
+
                         </div>
+
                     </form>
 
                 <?php endif; ?>
 
                 <!-- menampilkan daftar kategori jasa -->
-                <div class="category-list">
-                    <h2>Daftar Kategori Jasa</h2>
+                <div class="category-list" id="categoryList">
+
+                    <!-- judul dan pencarian kategori jasa -->
+                    <div class="category-list-header">
+
+                        <h2>Daftar Kategori Jasa</h2>
+
+                        <div class="search-container">
+
+                            <input
+                                type="text"
+                                id="searchKategori"
+                                class="search-input"
+                                placeholder="🔍 Cari kategori jasa"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+                        <!-- pesan jika pencarian tidak menemukan kategori -->
+                        <p class="empty-message search-empty" id="searchEmpty" hidden>
+                            Kategori jasa tidak ditemukan
+                        </p>
+
+                    </div>
 
                     <?php if (!empty($daftarKategori)): ?>
 
-                        <div class="category-items">
+                        <div class="category-items" id="categoryItems">
 
                             <?php $nomor = 1; ?>
 
                             <?php foreach ($daftarKategori as $kategori): ?>
 
-                                <div class="category-item">
+                                <!-- kartu kategori jasa -->
+                                <div
+                                    class="category-item"
+                                    data-nomor="<?= $nomor ?>"
+                                >
 
-                                    <!-- informasi kategori -->
+                                    <!-- informasi kategori jasa -->
                                     <div class="category-info">
 
                                         <span class="category-number">
-                                            <?= $nomor++ ?>.
+                                            <?= $nomor ?>.
                                         </span>
 
                                         <p class="category-name">
@@ -189,7 +238,7 @@ function e($nilai)
 
                                     </div>
 
-                                    <!-- tombol pengelolaan kategori -->
+                                    <!-- tombol pengelolaan kategori jasa -->
                                     <div class="category-actions">
 
                                         <a
@@ -206,11 +255,13 @@ function e($nilai)
                                             Edit
                                         </a>
 
+                                        <!-- form hapus kategori jasa -->
                                         <form
                                             action="proses_hapus.php"
                                             method="POST"
                                             onsubmit="return confirm('Apakah anda ingin menghapus kategori ini?')"
                                         >
+
                                             <input
                                                 type="hidden"
                                                 name="id_kategori_jasa"
@@ -223,10 +274,14 @@ function e($nilai)
                                             >
                                                 Hapus
                                             </button>
+
                                         </form>
 
                                     </div>
+
                                 </div>
+
+                                <?php $nomor++; ?>
 
                             <?php endforeach; ?>
 
@@ -234,7 +289,7 @@ function e($nilai)
 
                     <?php else: ?>
 
-                        <!-- pesan jika kategori masih kosong -->
+                        <!-- pesan ketika belum ada kategori jasa -->
                         <p class="empty-message">
                             Belum ada kategori jasa yang tersedia.
                         </p>
@@ -242,9 +297,100 @@ function e($nilai)
                     <?php endif; ?>
 
                 </div>
+
             </div>
+
         </div>
+
     </div>
+
+    <!-- fitur pencarian kategori berdasarkan nama dan nomor urut -->
+    <script>
+
+        // mengambil elemen halaman
+        const searchKategori = document.getElementById('searchKategori');
+        const categoryItems = document.getElementById('categoryItems');
+        const searchEmpty = document.getElementById('searchEmpty');
+        const contentContainer = document.querySelector('.content-container');
+
+        // menjalankan pencarian kategori
+        if (searchKategori && categoryItems && searchEmpty && contentContainer) {
+
+            searchKategori.addEventListener('input', function () {
+
+                // menyimpan posisi halaman sebelum hasil pencarian berubah
+                const posisiSebelum = contentContainer.getBoundingClientRect().top;
+
+                // mengambil kata kunci pencarian
+                const kataKunci = this.value.toLowerCase().trim();
+
+                // mengambil seluruh item kategori
+                const daftarItem = categoryItems.querySelectorAll('.category-item');
+
+                // menentukan jumlah kategori yang ditemukan
+                let jumlahDitemukan = 0;
+
+                // memeriksa setiap kategori
+                daftarItem.forEach(function (item) {
+
+                    // mengambil nomor urutan kategori
+                    const nomorKategori = item.dataset.nomor;
+
+                    // mengambil nama kategori
+                    const namaKategori = item
+                        .querySelector('.category-name')
+                        .textContent
+                        .toLowerCase()
+                        .trim();
+
+                    // mencocokkan nomor atau nama kategori
+                    const cocokNomor = nomorKategori === kataKunci;
+                    const cocokNama = namaKategori.includes(kataKunci);
+
+                    // menampilkan kategori yang sesuai
+                    if (cocokNomor || cocokNama) {
+
+                        item.style.display = '';
+
+                        jumlahDitemukan++;
+
+                    } else {
+
+                        item.style.display = 'none';
+
+                    }
+
+                });
+
+                // menampilkan atau menyembunyikan daftar kategori
+                categoryItems.style.display = jumlahDitemukan > 0 ? 'flex' : 'none';
+
+                // menampilkan pesan jika kategori tidak ditemukan
+                searchEmpty.hidden = jumlahDitemukan > 0;
+
+                // mempertahankan posisi halaman setelah pencarian
+                requestAnimationFrame(function () {
+
+                    const posisiSekarang = contentContainer.getBoundingClientRect().top;
+                    const selisihPosisi = posisiSebelum - posisiSekarang;
+
+                    // mengambil posisi transformasi sebelumnya
+                    const transformSebelumnya = new DOMMatrixReadOnly(
+                        getComputedStyle(contentContainer).transform
+                    ).m42;
+
+                    // menyesuaikan posisi tanpa mengubah tinggi elemen
+                    contentContainer.style.transform =
+                        `translateY(${transformSebelumnya + selisihPosisi}px)`;
+
+                });
+
+            });
+
+        }
+
+    </script>
+
 </body>
 
 </html>

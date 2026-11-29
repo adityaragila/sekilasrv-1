@@ -12,7 +12,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 // menghubungkan halaman dengan database
 require_once '../../../database/koneksi.php';
 
-// mengembalikan editor ke halaman tambah jika terjadi kesalahan
+// mengarahkan kembali ke halaman tambah jika terjadi kesalahan
 function kembaliDenganError($id_kategori_jasa, $old = [])
 {
     $_SESSION['old_jasa'] = $old;
@@ -21,23 +21,23 @@ function kembaliDenganError($id_kategori_jasa, $old = [])
     exit;
 }
 
-// memeriksa metode request
+// memeriksa metode pengiriman data
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit('Akses tidak diizinkan.');
 }
 
-// mengambil identitas editor dan kategori
+// mengambil id editor dan id kategori jasa dari session dan form
 $id_editor = $_SESSION['id_editor'];
 $id_kategori_jasa = (int) ($_POST['id_kategori_jasa'] ?? 0);
 
-// mengambil data input jasa
+// mengambil data nama, deskripsi, dan harga jasa
 $nama_jasa = trim($_POST['nama_jasa'] ?? '');
 $deskripsi = trim($_POST['deskripsi'] ?? '');
 
 $harga_input = $_POST['harga'] ?? '';
 $harga = is_string($harga_input) ? trim($harga_input) : '';
 
-// menyimpan input untuk ditampilkan kembali jika terjadi kesalahan
+// menyimpan input agar dapat ditampilkan kembali jika terjadi kesalahan
 $old = [
     'nama_jasa' => $nama_jasa,
     'deskripsi' => $deskripsi,
@@ -54,21 +54,22 @@ if (
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// memeriksa kelengkapan data
+// memeriksa kelengkapan data jasa
 if ($id_kategori_jasa <= 0 || $nama_jasa === '') {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// memeriksa format harga
+// memeriksa format harga agar tidak bernilai negatif
 if (preg_match('/^-\d+$/D', $harga)) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
+// memeriksa format harga agar hanya berisi angka
 if (!preg_match('/^\d+$/D', $harga)) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// memeriksa batas maksimum harga
+// memeriksa batas maksimum harga yang diperbolehkan
 $harga_normal = ltrim($harga, '0');
 
 if ($harga_normal === '') {
@@ -85,10 +86,10 @@ if (
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// mengubah harga menjadi integer
+// mengubah harga menjadi tipe integer
 $harga_db = (int) $harga_normal;
 
-// memeriksa keberadaan kategori jasa
+// memeriksa keberadaan kategori jasa di database
 $stmt = $pdo->prepare("
     SELECT id_kategori_jasa
     FROM kategori_jasa
@@ -101,7 +102,7 @@ if (!$stmt->fetch()) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// memeriksa keberadaan file gambar
+// memeriksa keberadaan input file gambar
 if (!isset($_FILES['gambar'])) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
@@ -119,7 +120,7 @@ if ($_FILES['gambar']['error'] === UPLOAD_ERR_NO_FILE) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// memeriksa status upload
+// memeriksa status upload gambar
 if ($_FILES['gambar']['error'] !== UPLOAD_ERR_OK) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
@@ -129,7 +130,7 @@ if ($_FILES['gambar']['size'] > 5 * 1024 * 1024) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// menentukan lokasi folder upload dan path database
+// menentukan lokasi folder upload dan path penyimpanan database
 $folder_upload = __DIR__ . '/../../gambar_portofolio/';
 $folder_database = 'editor/gambar_portofolio/';
 
@@ -140,10 +141,10 @@ if (!is_dir($folder_upload)) {
     }
 }
 
-// mengambil file sementara
+// mengambil lokasi file sementara
 $tmp_file = $_FILES['gambar']['tmp_name'];
 
-// memastikan file benar-benar berasal dari proses upload
+// memastikan file berasal dari proses upload
 if (!is_uploaded_file($tmp_file)) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
@@ -167,7 +168,7 @@ $format = [
     'image/png' => ['png']
 ];
 
-// memastikan ekstensi sesuai dengan tipe mime
+// memastikan ekstensi file sesuai dengan tipe mime
 if (
     !isset($format[$mime]) ||
     !in_array($ekstensi_asli, $format[$mime], true)
@@ -183,7 +184,7 @@ $nama_baru = bin2hex(random_bytes(16)) . '.' . $ekstensi;
 $tujuan = $folder_upload . $nama_baru;
 $path_database = $folder_database . $nama_baru;
 
-// menyimpan data jasa ke database
+// memproses penyimpanan data jasa ke database
 try {
 
     // memulai transaksi database
@@ -194,7 +195,7 @@ try {
         throw new Exception('Gagal menyimpan gambar portofolio.');
     }
 
-    // memasukkan data jasa baru
+    // memasukkan data jasa baru ke database
     $stmt = $pdo->prepare("
         INSERT INTO detail_jasa (
             id_kategori_jasa,
@@ -219,7 +220,7 @@ try {
     // menyimpan perubahan database
     $pdo->commit();
 
-    // kembali ke dashboard detail jasa
+    // mengarahkan kembali ke dashboard detail jasa
     header(
         'Location: dashboard.php?id_kategori_jasa=' . $id_kategori_jasa
     );
@@ -233,7 +234,7 @@ try {
         $pdo->rollBack();
     }
 
-    // menghapus gambar jika penyimpanan data gagal
+    // menghapus file gambar jika penyimpanan data gagal
     if (file_exists($tujuan)) {
         unlink($tujuan);
     }
@@ -241,7 +242,7 @@ try {
     // mencatat kesalahan ke log server
     error_log($e->getMessage());
 
-    // mengembalikan editor ke halaman tambah
+    // mengarahkan kembali ke halaman tambah
     kembaliDenganError($id_kategori_jasa, $old);
 }
 

@@ -1,4 +1,5 @@
 <?php
+
 // memulai session editor
 session_start();
 
@@ -30,7 +31,7 @@ if (
 }
 
 try {
-    // menyimpan kategori baru ke database
+    // menyimpan kategori jasa baru ke database
     $query = $pdo->prepare(
         "INSERT INTO kategori_jasa (nama_kategori)
          VALUES (:nama_kategori)"
@@ -40,7 +41,7 @@ try {
         'nama_kategori' => $namaKategori
     ]);
 
-    // kembali ke halaman pengelolaan kategori
+    // kembali ke halaman pengelolaan kategori jasa
     header('Location: dashboard.php');
     exit;
 

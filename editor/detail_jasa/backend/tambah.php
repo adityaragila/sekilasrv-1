@@ -18,15 +18,15 @@ function e($nilai)
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
 }
 
-// mengambil id kategori jasa
+// mengambil id kategori jasa dari url
 $id_kategori_jasa = (int) ($_GET['id_kategori_jasa'] ?? 0);
 
-// memeriksa validitas id kategori
+// memeriksa validitas id kategori jasa
 if ($id_kategori_jasa <= 0) {
     die('Kategori jasa tidak valid.');
 }
 
-// mengambil nama kategori jasa
+// mengambil nama kategori jasa dari database
 $stmt = $pdo->prepare("
     SELECT nama_kategori
     FROM kategori_jasa
@@ -46,10 +46,10 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-// mengambil data lama jika proses sebelumnya gagal
+// mengambil data input sebelumnya jika proses tambah gagal
 $old = $_SESSION['old_jasa'] ?? [];
 
-// membersihkan session data sementara
+// membersihkan data sementara dari session
 unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
 ?>
@@ -58,14 +58,16 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 <html lang="id">
 
 <head>
-    <!-- pengaturan dasar halaman -->
+
+    <!-- mengatur karakter dan tampilan halaman -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tambah Portofolio</title>
+    <title>Tambah Jasa</title>
 
-    <!-- menghubungkan file css -->
+    <!-- menghubungkan halaman dengan file css -->
     <link rel="stylesheet" href="../frontend/tambah.css">
+
 </head>
 
 <body>
@@ -73,15 +75,17 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
     <!-- container utama halaman -->
     <div class="container">
 
-        <!-- kartu form tambah portofolio -->
+        <!-- kartu form tambah jasa -->
         <div class="form-card">
 
-            <!-- header form -->
+            <!-- bagian judul form -->
             <div class="form-header">
-                <h1>Tambah Portofolio</h1>
+
+                <h1>Tambah Jasa</h1>
+
             </div>
 
-            <!-- form untuk menambahkan jasa -->
+            <!-- form untuk menambahkan data jasa -->
             <form action="proses_tambah.php" method="POST" enctype="multipart/form-data">
 
                 <!-- menyimpan id kategori jasa -->
@@ -120,12 +124,12 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
                 </div>
 
-                <!-- informasi format dan ukuran gambar -->
+                <!-- menampilkan informasi format dan ukuran gambar -->
                 <small class="upload-info">
                     Format JPG, JPEG, dan PNG. Maksimal 5 MB.
                 </small>
 
-                <!-- tempat preview gambar -->
+                <!-- menampilkan preview gambar yang dipilih -->
                 <div class="portfolio-list" id="preview-container" style="display: none;">
 
                     <img
@@ -139,6 +143,7 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
                 <!-- input nama jasa -->
                 <div class="form-group">
+
                     <input
                         type="text"
                         id="nama_jasa"
@@ -148,10 +153,12 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                         placeholder="Nama Jasa"
                         required
                     >
+
                 </div>
 
                 <!-- input harga jasa -->
                 <div class="form-group">
+
                     <input
                         type="number"
                         id="harga"
@@ -163,23 +170,28 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                         placeholder="Harga Jasa"
                         required
                     >
+
                 </div>
 
                 <!-- input deskripsi jasa -->
                 <div class="form-group">
+
                     <textarea
                         id="deskripsi"
                         name="deskripsi"
                         rows="5"
                         placeholder="Deskripsi Jasa (Opsional)"
                     ><?= e($old['deskripsi'] ?? '') ?></textarea>
+
                 </div>
 
-                <!-- tombol simpan portofolio -->
+                <!-- bagian tombol simpan jasa -->
                 <div class="form-actions">
+
                     <button type="submit" class="submit-btn">
-                        Simpan Portofolio
+                        Simpan Jasa
                     </button>
+
                 </div>
 
             </form>
@@ -189,31 +201,51 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
     </div>
 
     <!-- tampilan lightbox untuk memperbesar gambar -->
-    <div class="lightbox" id="lightbox" onclick="tutupGambar()">
+    <div class="lightbox" id="lightbox">
 
-        <div class="lightbox-content" onclick="event.stopPropagation()">
+        <!-- pembungkus gambar dan tombol x -->
+        <div class="lightbox-wrapper">
 
-            <img
-                id="gambar-penuh"
-                src=""
-                alt="Gambar Portofolio"
+            <!-- bagian gambar dalam lightbox -->
+            <div class="lightbox-content">
+
+                <img
+                    id="gambar-penuh"
+                    src=""
+                    alt="Gambar Portofolio"
+                >
+
+            </div>
+
+            <!-- tombol untuk menutup lightbox -->
+            <button
+                type="button"
+                class="lightbox-close"
+                onclick="tutupGambar()"
+                aria-label="Tutup preview gambar"
             >
+                &times;
+            </button>
 
         </div>
 
     </div>
 
-    <!-- fitur preview gambar dan lightbox -->
+    <!-- mengatur preview gambar dan tampilan lightbox -->
     <script>
-        // mengambil elemen halaman
+
+        // mengambil elemen yang diperlukan dari halaman
         const inputGambar = document.getElementById('gambar');
         const previewContainer = document.getElementById('preview-container');
         const previewImage = document.getElementById('preview-image');
+        const lightbox = document.getElementById('lightbox');
+        const gambarPenuh = document.getElementById('gambar-penuh');
 
         let urlGambar = null;
 
         // menampilkan preview ketika gambar dipilih
         inputGambar.addEventListener('change', function() {
+
             const file = this.files[0];
 
             // menghapus url gambar sementara sebelumnya
@@ -234,38 +266,54 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
             previewImage.src = urlGambar;
             previewContainer.style.display = 'flex';
+
         });
 
-        // membuka lightbox ketika gambar diklik
+        // membuka lightbox ketika gambar preview diklik
         previewImage.addEventListener('click', function() {
             bukaGambar(this.src);
         });
 
         // menampilkan gambar dalam ukuran besar
         function bukaGambar(src) {
-            document.getElementById('gambar-penuh').src = src;
-            document.getElementById('lightbox').style.display = 'flex';
+
+            gambarPenuh.src = src;
+            lightbox.style.display = 'flex';
+
+            // mencegah halaman bergulir selama lightbox terbuka
+            document.body.style.overflow = 'hidden';
+
         }
 
-        // menutup lightbox
+        // menutup lightbox melalui tombol x
         function tutupGambar() {
-            document.getElementById('lightbox').style.display = 'none';
-            document.getElementById('gambar-penuh').src = '';
+
+            lightbox.style.display = 'none';
+            gambarPenuh.removeAttribute('src');
+
+            // mengembalikan fungsi gulir halaman
+            document.body.style.overflow = '';
+
         }
 
         // menutup lightbox menggunakan tombol escape
         document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
+
+            if (event.key === 'Escape' && lightbox.style.display === 'flex') {
                 tutupGambar();
             }
+
         });
 
-        // membersihkan url gambar sementara
+        // membersihkan url gambar sementara sebelum halaman ditutup
         window.addEventListener('beforeunload', function() {
+
             if (urlGambar) {
                 URL.revokeObjectURL(urlGambar);
             }
+
         });
+
     </script>
 
 </body>

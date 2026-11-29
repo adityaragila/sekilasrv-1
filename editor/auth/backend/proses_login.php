@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 // menghubungkan halaman dengan database
 require_once '../../../database/koneksi.php';
 
-// mengambil data username dan password
+// mengambil data username dan password dari form
 $username = trim($_POST['username'] ?? '');
 $password = $_POST['password'] ?? '';
 
@@ -37,7 +37,7 @@ $query->execute([
 
 $editor = $query->fetch(PDO::FETCH_ASSOC);
 
-// memeriksa username dan password
+// memeriksa kecocokan username dan password
 if (
     $editor &&
     $password === $editor['password'] &&
@@ -62,7 +62,7 @@ if (
 // mengirim respons jika login gagal
 echo json_encode([
     'status' => 'gagal',
-    'pesan' => 'username atau password salah.'
+    'pesan' => 'username atau password salah'
 ]);
 
 exit;

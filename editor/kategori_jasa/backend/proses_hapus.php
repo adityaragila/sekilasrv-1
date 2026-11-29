@@ -1,4 +1,5 @@
 <?php
+
 // memulai session editor
 session_start();
 
@@ -31,7 +32,7 @@ if (!$id || $id < 1) {
 }
 
 try {
-    // menghapus kategori dari database
+    // menghapus kategori jasa dari database
     $query = $pdo->prepare(
         "DELETE FROM kategori_jasa
          WHERE id_kategori_jasa = :id"
@@ -41,7 +42,7 @@ try {
         'id' => $id
     ]);
 
-    // kembali ke halaman pengelolaan kategori
+    // kembali ke halaman pengelolaan kategori jasa
     header('Location: dashboard.php');
     exit;
 
@@ -49,7 +50,7 @@ try {
     // mencatat kesalahan ke log server
     error_log($e->getMessage());
 
-    // kembali ke halaman pengelolaan kategori
+    // kembali ke halaman pengelolaan kategori jasa
     header('Location: dashboard.php');
     exit;
 }
