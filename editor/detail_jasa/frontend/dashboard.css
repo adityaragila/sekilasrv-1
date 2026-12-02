@@ -489,7 +489,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-shrink: 0;
+    flex: 0 0 40px;
     width: 40px;
     height: 40px;
     padding: 0;
@@ -591,6 +591,12 @@ body {
     font-weight: normal;
 }
 
+/* menyesuaikan lebar pesan ketika belum ada jasa */
+#empty-message {
+    width: calc((100% - 80px) / 5);
+    margin: 0 auto;
+}
+
 /* tampilan lightbox untuk memperbesar gambar */
 .lightbox {
     display: none;
@@ -641,7 +647,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    flex-shrink: 0;
+    flex: 0 0 40px;
     width: 40px;
     height: 40px;
     padding: 0;
@@ -676,7 +682,8 @@ button:focus-visible {
 
     /* menyesuaikan lebar pencarian dan pesan dengan satu kartu */
     .search-input,
-    #no-results {
+    #no-results,
+    #empty-message {
         width: calc((100% - 36px) / 3);
     }
 }
@@ -690,7 +697,8 @@ button:focus-visible {
 
     /* menyesuaikan lebar pencarian dan pesan dengan satu kartu */
     .search-input,
-    #no-results {
+    #no-results,
+    #empty-message {
         width: calc((100% - 15px) / 2);
     }
 }
@@ -757,7 +765,8 @@ button:focus-visible {
 
     /* menyesuaikan lebar pencarian dan pesan dengan satu kartu */
     .search-input,
-    #no-results {
+    #no-results,
+    #empty-message {
         width: 100%;
     }
 
@@ -802,6 +811,7 @@ button:focus-visible {
     }
 
     .description-modal-close {
+        flex-basis: 36px;
         width: 36px;
         height: 36px;
         font-size: 27px;
@@ -829,6 +839,7 @@ button:focus-visible {
     }
 
     .lightbox-close {
+        flex-basis: 36px;
         width: 36px;
         height: 36px;
         font-size: 27px;

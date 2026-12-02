@@ -125,6 +125,7 @@ $stmt = $pdo->prepare("
         nama_jasa,
         deskripsi_jasa,
         harga_jasa,
+        estimasi_pengerjaan,
         gambar_portofolio,
         tanggal_upload
     FROM detail_jasa
@@ -375,6 +376,14 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                         <strong>Harga Jasa:</strong><br>
 
                                         Rp <?= number_format((float) $jasa['harga_jasa'], 0, ',', '.') ?>
+
+                                    </p>
+
+                                    <p>
+
+                                        <strong>Estimasi Pengerjaan:</strong><br>
+
+                                        <?= e($jasa['estimasi_pengerjaan']) ?> hari
 
                                     </p>
 

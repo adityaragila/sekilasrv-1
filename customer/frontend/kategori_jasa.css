@@ -9,7 +9,7 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
     background: #171A21;
-    color: #FFFFFF;
+    color: white;
     min-height: 100vh;
 }
 
@@ -51,6 +51,52 @@ body {
 
 /* daftar kategori */
 .category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* bagian pencarian kategori */
+.category-list-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+/* pembungkus input pencarian */
+.search-container {
+    width: 100%;
+}
+
+/* input pencarian kategori */
+.search-input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #22262F;
+    border: 1px solid #383D49;
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    outline: none;
+}
+
+/* warna placeholder pencarian */
+.search-input::placeholder {
+    color: #A0A5B1;
+    opacity: 1;
+}
+
+/* efek fokus input pencarian */
+.search-input:focus {
+    background: #22262F;
+    border: 1px solid #1877F2;
+    outline: none;
+}
+
+/* pembungkus seluruh item kategori */
+.category-items {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -122,11 +168,21 @@ body {
     text-align: center;
 }
 
-/* pesan ketika kategori kosong */
+/* pesan ketika kategori kosong atau tidak ditemukan */
 .empty-message {
+    padding: 15px;
     background: #22262F;
     border: 1px solid #383D49;
+    border-radius: 8px;
     color: #A0A5B1;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* menghilangkan pesan pencarian jika tidak diperlukan */
+.search-empty[hidden] {
+    display: none;
 }
 
 /* indikator fokus pada tombol dan tautan */
@@ -137,6 +193,7 @@ a:focus-visible {
 
 /* responsive: smartphone */
 @media (max-width: 600px) {
+
     .page-container {
         padding: 20px 12px;
     }
@@ -158,4 +215,5 @@ a:focus-visible {
     .detail-btn {
         width: 100%;
     }
+
 }

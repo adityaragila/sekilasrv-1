@@ -173,6 +173,23 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
                 </div>
 
+                <!-- input estimasi pengerjaan -->
+                <div class="form-group">
+
+                    <input
+                        type="number"
+                        id="estimasi_pengerjaan"
+                        name="estimasi_pengerjaan"
+                        min="1"
+                        max="2147483647"
+                        step="1"
+                        value="<?= e($old['estimasi_pengerjaan'] ?? '') ?>"
+                        placeholder="Estimasi Pengerjaan (Hari)"
+                        required
+                    >
+
+                </div>
+
                 <!-- input deskripsi jasa -->
                 <div class="form-group">
 

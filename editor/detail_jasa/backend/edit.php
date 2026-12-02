@@ -190,6 +190,23 @@ $gambar_awal = !empty($jasa['gambar_portofolio'])
 
                 </div>
 
+                <!-- input untuk mengubah estimasi pengerjaan -->
+                <div class="form-group">
+
+                    <input
+                        type="number"
+                        id="estimasi_pengerjaan"
+                        name="estimasi_pengerjaan"
+                        min="1"
+                        max="2147483647"
+                        step="1"
+                        value="<?= e($jasa['estimasi_pengerjaan']) ?>"
+                        placeholder="Estimasi Pengerjaan (Hari)"
+                        required
+                    >
+
+                </div>
+
                 <!-- input untuk mengubah deskripsi jasa -->
                 <div class="form-group">
 

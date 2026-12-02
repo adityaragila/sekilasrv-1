@@ -7,6 +7,7 @@ create table detail_jasa (
     nama_jasa varchar(100) not null,
     deskripsi_jasa text,
     harga_jasa integer not null,
+    estimasi_pengerjaan integer not null check (estimasi_pengerjaan >= 1),
     tanggal_upload date not null default current_date,
 
     foreign key (id_kategori_jasa)

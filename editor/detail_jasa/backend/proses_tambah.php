@@ -30,18 +30,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $id_editor = $_SESSION['id_editor'];
 $id_kategori_jasa = (int) ($_POST['id_kategori_jasa'] ?? 0);
 
-// mengambil data nama, deskripsi, dan harga jasa
+// mengambil data nama, deskripsi, harga, dan estimasi pengerjaan
 $nama_jasa = trim($_POST['nama_jasa'] ?? '');
 $deskripsi = trim($_POST['deskripsi'] ?? '');
 
 $harga_input = $_POST['harga'] ?? '';
 $harga = is_string($harga_input) ? trim($harga_input) : '';
 
+$estimasi_input = $_POST['estimasi_pengerjaan'] ?? '';
+$estimasi = is_string($estimasi_input) ? trim($estimasi_input) : '';
+
 // menyimpan input agar dapat ditampilkan kembali jika terjadi kesalahan
 $old = [
     'nama_jasa' => $nama_jasa,
     'deskripsi' => $deskripsi,
-    'harga' => $harga
+    'harga' => $harga,
+    'estimasi_pengerjaan' => $estimasi
 ];
 
 // memvalidasi token csrf
@@ -88,6 +92,32 @@ if (
 
 // mengubah harga menjadi tipe integer
 $harga_db = (int) $harga_normal;
+
+// memeriksa format estimasi pengerjaan agar hanya berisi angka
+if (!preg_match('/^\d+$/D', $estimasi)) {
+    kembaliDenganError($id_kategori_jasa, $old);
+}
+
+// memeriksa batas minimum dan maksimum estimasi pengerjaan
+$estimasi_normal = ltrim($estimasi, '0');
+
+if ($estimasi_normal === '') {
+    $estimasi_normal = '0';
+}
+
+if (
+    $estimasi_normal === '0' ||
+    strlen($estimasi_normal) > 10 ||
+    (
+        strlen($estimasi_normal) === 10 &&
+        strcmp($estimasi_normal, '2147483647') > 0
+    )
+) {
+    kembaliDenganError($id_kategori_jasa, $old);
+}
+
+// mengubah estimasi pengerjaan menjadi tipe integer
+$estimasi_db = (int) $estimasi_normal;
 
 // memeriksa keberadaan kategori jasa di database
 $stmt = $pdo->prepare("
@@ -203,9 +233,10 @@ try {
             nama_jasa,
             deskripsi_jasa,
             harga_jasa,
+            estimasi_pengerjaan,
             gambar_portofolio
         )
-        VALUES (?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
     ");
 
     $stmt->execute([
@@ -214,6 +245,7 @@ try {
         $nama_jasa,
         $deskripsi,
         $harga_db,
+        $estimasi_db,
         $path_database
     ]);
 
