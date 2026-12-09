@@ -1,7 +1,7 @@
 <?php
 
 // menghubungkan database
-require_once '../../database/koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // fungsi untuk mengamankan output
 function e($nilai)
@@ -23,9 +23,9 @@ if (!$id_kategori_jasa || $id_kategori_jasa <= 0) {
 
 // mengambil data kategori
 $stmt = $pdo->prepare("
-    SELECT id_kategori_jasa, nama_kategori
-    FROM kategori_jasa
-    WHERE id_kategori_jasa = ?
+    select id_kategori_jasa, nama_kategori
+    from kategori_jasa
+    where id_kategori_jasa = ?
 ");
 
 $stmt->execute([$id_kategori_jasa]);
@@ -36,15 +36,22 @@ if (!$kategori) {
     die('Kategori jasa tidak ditemukan.');
 }
 
-// mengambil nomor whatsapp dan username instagram editor
-$stmt = $pdo->query("
-    SELECT no_wa, username_ig
-    FROM editor
-    ORDER BY id_editor DESC
-    LIMIT 1
+// menambah jumlah kunjungan kategori
+$stmt = $pdo->prepare("
+    select tambah_kunjungan(?)
 ");
 
-$editor = $stmt->fetch(PDO::FETCH_ASSOC);
+$stmt->execute([$id_kategori_jasa]);
+
+// mengambil nomor whatsapp dan username instagram editor
+$stmt = $pdo->query("
+    select no_wa, username_ig
+    from editor
+    order by id_editor desc
+    limit 1
+");
+
+$editor = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
 // mengubah nomor whatsapp ke format link
 $nomor_wa_link = preg_replace('/\D+/', '', $editor['no_wa'] ?? '');
@@ -60,16 +67,16 @@ $username_ig = ltrim(trim($editor['username_ig'] ?? ''), '@');
 
 // mengambil data jasa berdasarkan kategori
 $stmt = $pdo->prepare("
-    SELECT
+    select
         id_detail_jasa,
         nama_jasa,
         deskripsi_jasa,
         harga_jasa,
         estimasi_pengerjaan,
         gambar_portofolio
-    FROM detail_jasa
-    WHERE id_kategori_jasa = ?
-    ORDER BY id_detail_jasa DESC
+    from detail_jasa
+    where id_kategori_jasa = ?
+    order by id_detail_jasa desc
 ");
 
 $stmt->execute([$id_kategori_jasa]);
@@ -109,7 +116,9 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     <h1>Detail Jasa</h1>
 
-                    <p>Kategori: <?= e($kategori['nama_kategori']) ?></p>
+                    <p>
+                        Kategori: <?= e($kategori['nama_kategori']) ?>
+                    </p>
 
                 </div>
 
@@ -239,14 +248,21 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <p>
 
-                                            <strong>Deskripsi Jasa:</strong><br>
-
-                                            <?= nl2br(e($jasa['deskripsi_jasa'])) ?>
+                                            <!-- tombol untuk membuka deskripsi jasa -->
+                                            <button
+                                                type="button"
+                                                class="read-more-btn"
+                                                data-deskripsi="<?= e($jasa['deskripsi_jasa']) ?>"
+                                                onclick="bukaDeskripsi(this)"
+                                            >
+                                                Lihat Deskripsi Jasa
+                                            </button>
 
                                         </p>
 
                                     <?php endif; ?>
 
+                                    <!-- menampilkan harga jasa -->
                                     <p>
 
                                         <strong>Harga Jasa:</strong><br>
@@ -260,6 +276,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                     </p>
 
+                                    <!-- menampilkan estimasi pengerjaan -->
                                     <p>
 
                                         <strong>Estimasi Pengerjaan:</strong><br>
@@ -284,11 +301,47 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     </div>
 
+    <!-- popup untuk menampilkan deskripsi jasa secara lengkap -->
+    <div class="description-modal" id="description-modal">
+
+        <!-- pembungkus kotak deskripsi dan tombol tutup -->
+        <div class="description-modal-wrapper">
+
+            <!-- kotak isi deskripsi -->
+            <div class="description-modal-content">
+
+                <!-- judul popup deskripsi -->
+                <h2 class="description-modal-title">
+                    Deskripsi Jasa
+                </h2>
+
+                <!-- tempat menampilkan deskripsi lengkap -->
+                <div
+                    class="description-modal-body"
+                    id="deskripsi-lengkap"
+                ></div>
+
+            </div>
+
+            <!-- tombol untuk menutup popup deskripsi -->
+            <button
+                type="button"
+                class="description-modal-close"
+                onclick="tutupDeskripsi()"
+                aria-label="Tutup deskripsi"
+            >
+                &times;
+            </button>
+
+        </div>
+
+    </div>
+
     <!-- lightbox untuk memperbesar gambar -->
-    <div class="lightbox" id="lightbox" onclick="tutupGambar()">
+    <div class="lightbox" id="lightbox">
 
         <!-- pembungkus gambar dan tombol tutup -->
-        <div class="lightbox-wrapper" onclick="event.stopPropagation()">
+        <div class="lightbox-wrapper">
 
             <!-- gambar preview -->
             <div class="lightbox-content">
@@ -296,7 +349,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <img
                     src=""
                     alt="Preview gambar portofolio"
-                    id="gambar-penuh"
+                    id="gambar-besar"
                 >
 
             </div>
@@ -315,16 +368,16 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     </div>
 
-    <!-- fitur pencarian dan preview gambar -->
+    <!-- fitur pencarian jasa, popup deskripsi, dan lightbox -->
     <script>
 
-        // mengambil elemen pencarian
+        // mengambil elemen yang digunakan untuk pencarian
         const searchInput = document.getElementById('search-input');
         const serviceCards = document.querySelectorAll('.service-card');
-        const serviceList = document.getElementById('service-list');
         const searchEmpty = document.getElementById('search-empty');
+        const serviceList = document.getElementById('service-list');
 
-        // menjalankan pencarian nama jasa
+        // menjalankan fitur pencarian jasa
         if (searchInput && serviceList && searchEmpty) {
 
             searchInput.addEventListener('input', function () {
@@ -342,21 +395,21 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                     if (namaJasa.includes(kataKunci)) {
 
-                        // menampilkan kartu yang sesuai
+                        // menampilkan kartu jasa yang sesuai
                         card.style.display = 'flex';
 
                         jumlahDitemukan++;
 
                     } else {
 
-                        // menyembunyikan kartu yang tidak sesuai
+                        // menyembunyikan kartu jasa yang tidak sesuai
                         card.style.display = 'none';
 
                     }
 
                 });
 
-                // menampilkan hasil pencarian
+                // menampilkan pesan jika jasa tidak ditemukan
                 if (jumlahDitemukan === 0) {
 
                     serviceList.style.visibility = 'hidden';
@@ -373,14 +426,48 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         }
 
-        // mengambil elemen lightbox
+        // mengambil elemen popup deskripsi
+        const descriptionModal = document.getElementById('description-modal');
+        const deskripsiLengkap = document.getElementById('deskripsi-lengkap');
+
+        // menampilkan popup deskripsi jasa
+        function bukaDeskripsi(tombol) {
+
+            // mengambil isi deskripsi dari tombol
+            const deskripsi = tombol.dataset.deskripsi;
+
+            // menampilkan deskripsi lengkap
+            deskripsiLengkap.textContent = deskripsi;
+
+            // menampilkan popup deskripsi
+            descriptionModal.style.display = 'flex';
+
+            // mencegah halaman bergulir
+            document.body.style.overflow = 'hidden';
+
+        }
+
+        // menutup popup deskripsi
+        function tutupDeskripsi() {
+
+            descriptionModal.style.display = 'none';
+
+            // mengaktifkan kembali halaman
+            document.body.style.overflow = '';
+
+            // mengosongkan isi deskripsi popup
+            deskripsiLengkap.textContent = '';
+
+        }
+
+        // mengambil elemen lightbox dan gambar
         const lightbox = document.getElementById('lightbox');
-        const gambarPenuh = document.getElementById('gambar-penuh');
+        const gambarBesar = document.getElementById('gambar-besar');
 
-        // membuka preview gambar
-        function bukaGambar(src) {
+        // menampilkan gambar dalam ukuran besar
+        function bukaGambar(sumber) {
 
-            gambarPenuh.src = src;
+            gambarBesar.src = sumber;
             lightbox.style.display = 'flex';
 
             // mencegah halaman bergulir
@@ -388,22 +475,36 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         }
 
-        // menutup preview gambar
+        // menutup tampilan gambar yang diperbesar
         function tutupGambar() {
 
             lightbox.style.display = 'none';
-            gambarPenuh.removeAttribute('src');
+            gambarBesar.removeAttribute('src');
 
             // mengaktifkan kembali halaman
             document.body.style.overflow = '';
 
         }
 
-        // menutup preview menggunakan tombol escape
+        // menutup popup atau lightbox menggunakan tombol escape
         document.addEventListener('keydown', function (event) {
 
             if (event.key === 'Escape') {
-                tutupGambar();
+
+                // memeriksa apakah popup deskripsi sedang terbuka
+                if (descriptionModal.style.display === 'flex') {
+
+                    tutupDeskripsi();
+
+                }
+
+                // memeriksa apakah lightbox sedang terbuka
+                else if (lightbox.style.display === 'flex') {
+
+                    tutupGambar();
+
+                }
+
             }
 
         });

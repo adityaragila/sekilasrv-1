@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // memastikan proses hanya dilakukan melalui method post
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -31,10 +31,11 @@ if (
 }
 
 try {
+
     // menyimpan kategori jasa baru ke database
     $query = $pdo->prepare(
-        "INSERT INTO kategori_jasa (nama_kategori)
-         VALUES (:nama_kategori)"
+        "insert into kategori_jasa (nama_kategori)
+         values (:nama_kategori)"
     );
 
     $query->execute([
@@ -46,7 +47,13 @@ try {
     exit;
 
 } catch (PDOException $e) {
-    // kembali ke halaman pengelolaan jika terjadi kesalahan
+
+    // mencatat kesalahan ke log server
+    error_log($e->getMessage());
+
+    // kembali ke halaman pengelolaan kategori jasa
     header('Location: dashboard.php');
     exit;
 }
+
+?>

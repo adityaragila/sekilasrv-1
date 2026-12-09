@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // mengarahkan kembali ke halaman tambah jika terjadi kesalahan
 function kembaliDenganError($id_kategori_jasa, $old = [])
@@ -58,8 +58,12 @@ if (
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// memeriksa kelengkapan data jasa
-if ($id_kategori_jasa <= 0 || $nama_jasa === '') {
+// memeriksa kelengkapan dan panjang nama jasa
+if (
+    $id_kategori_jasa <= 0 ||
+    $nama_jasa === '' ||
+    mb_strlen($nama_jasa) > 100
+) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
@@ -121,9 +125,9 @@ $estimasi_db = (int) $estimasi_normal;
 
 // memeriksa keberadaan kategori jasa di database
 $stmt = $pdo->prepare("
-    SELECT id_kategori_jasa
-    FROM kategori_jasa
-    WHERE id_kategori_jasa = ?
+    select id_kategori_jasa
+    from kategori_jasa
+    where id_kategori_jasa = ?
 ");
 
 $stmt->execute([$id_kategori_jasa]);
@@ -227,7 +231,7 @@ try {
 
     // memasukkan data jasa baru ke database
     $stmt = $pdo->prepare("
-        INSERT INTO detail_jasa (
+        insert into detail_jasa (
             id_kategori_jasa,
             id_editor,
             nama_jasa,
@@ -236,7 +240,7 @@ try {
             estimasi_pengerjaan,
             gambar_portofolio
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        values (?, ?, ?, ?, ?, ?, ?)
     ");
 
     $stmt->execute([
@@ -267,7 +271,7 @@ try {
     }
 
     // menghapus file gambar jika penyimpanan data gagal
-    if (file_exists($tujuan)) {
+    if (isset($tujuan) && is_file($tujuan)) {
         unlink($tujuan);
     }
 

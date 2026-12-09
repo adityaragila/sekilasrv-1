@@ -1,4 +1,5 @@
 <?php
+
 // memulai session
 session_start();
 
@@ -18,31 +19,38 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // mengambil data username dan password dari form
 $username = trim($_POST['username'] ?? '');
 $password = $_POST['password'] ?? '';
 
+// memeriksa kelengkapan data login
+if ($username === '' || $password === '') {
+    echo json_encode([
+        'status' => 'gagal',
+        'pesan' => 'username dan password harus diisi.'
+    ]);
+
+    exit;
+}
+
 // mencari data editor berdasarkan username
 $query = $pdo->prepare(
-    'SELECT id_editor, username, password
-     FROM editor
-     WHERE username = :username'
+    'select id_editor, username, password
+     from editor
+     where username = :username'
 );
 
 $query->execute([
     'username' => $username
 ]);
 
-$editor = $query->fetch(PDO::FETCH_ASSOC);
+$editor = $query->fetch();
 
 // memeriksa kecocokan username dan password
-if (
-    $editor &&
-    $password === $editor['password'] &&
-    $password === '999'
-) {
+if ($editor && password_verify($password, $editor['password'])) {
+
     // memperbarui session id setelah login berhasil
     session_regenerate_id(true);
 
@@ -66,4 +74,5 @@ echo json_encode([
 ]);
 
 exit;
+
 ?>

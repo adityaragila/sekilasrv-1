@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // mengamankan data sebelum ditampilkan
 function e($nilai)
@@ -55,9 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $stmt = $pdo->prepare("
-            UPDATE editor
-            SET no_wa = ?
-            WHERE id_editor = ?
+            update editor
+            set no_wa = ?
+            where id_editor = ?
         ");
 
         $stmt->execute([$no_wa, $id_editor]);
@@ -73,9 +73,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $stmt = $pdo->prepare("
-            UPDATE editor
-            SET username_ig = ?
-            WHERE id_editor = ?
+            update editor
+            set username_ig = ?
+            where id_editor = ?
         ");
 
         $stmt->execute([$username_ig, $id_editor]);
@@ -88,9 +88,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // mengambil nama kategori jasa
 $stmt = $pdo->prepare("
-    SELECT nama_kategori
-    FROM kategori_jasa
-    WHERE id_kategori_jasa = ?
+    select nama_kategori
+    from kategori_jasa
+    where id_kategori_jasa = ?
 ");
 
 $stmt->execute([$id_kategori_jasa]);
@@ -103,9 +103,9 @@ if (!$kategori) {
 
 // mengambil nomor whatsapp dan username instagram editor
 $stmt = $pdo->prepare("
-    SELECT no_wa, username_ig
-    FROM editor
-    WHERE id_editor = ?
+    select no_wa, username_ig
+    from editor
+    where id_editor = ?
 ");
 
 $stmt->execute([$id_editor]);
@@ -118,7 +118,7 @@ if (!$editor) {
 
 // mengambil seluruh data jasa berdasarkan kategori dan editor
 $stmt = $pdo->prepare("
-    SELECT
+    select
         id_detail_jasa,
         id_kategori_jasa,
         id_editor,
@@ -128,10 +128,10 @@ $stmt = $pdo->prepare("
         estimasi_pengerjaan,
         gambar_portofolio,
         tanggal_upload
-    FROM detail_jasa
-    WHERE id_kategori_jasa = ?
-    AND id_editor = ?
-    ORDER BY id_detail_jasa DESC
+    from detail_jasa
+    where id_kategori_jasa = ?
+    and id_editor = ?
+    order by id_detail_jasa desc
 ");
 
 $stmt->execute([
@@ -202,16 +202,30 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         value="whatsapp"
                     >
 
-                    <input
-                        type="tel"
-                        id="no_wa"
-                        name="no_wa"
-                        placeholder="Nomor WhatsApp Editor"
-                        value="<?= e($editor['no_wa'] ?? '') ?>"
-                        pattern="\+?[0-9]{8,15}"
-                        maxlength="16"
-                        required
-                    >
+                    <!-- kolom input nomor whatsapp -->
+                    <div class="contact-input-wrapper">
+
+                        <!-- ikon whatsapp -->
+                        <span class="contact-icon whatsapp-icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.04 2C6.53 2 2.05 6.48 2.05 11.99c0 1.76.46 3.48 1.34 5L2 22l5.15-1.35a9.96 9.96 0 0 0 4.89 1.28h.01c5.51 0 9.99-4.48 9.99-9.99A9.92 9.92 0 0 0 19.1 4.9 9.93 9.93 0 0 0 12.04 2zm0 18.23h-.01a8.27 8.27 0 0 1-4.21-1.15l-.3-.18-3.06.8.82-2.98-.2-.31a8.24 8.24 0 0 1-1.27-4.42c0-4.55 3.7-8.25 8.25-8.25 2.2 0 4.27.86 5.82 2.41a8.2 8.2 0 0 1 2.42 5.83c0 4.55-3.7 8.25-8.25 8.25zm4.53-6.18c-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.56.12-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.12-1.05-.39-2-.1-.74-.68-1.24-1.52-1.38-1.77-.14-.25-.02-.38.1-.5.11-.1.25-.27.37-.41.12-.14.16-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08 0 1.23.89 2.42 1.01 2.59.12.17 1.75 2.67 4.24 3.74.59.25 1.05.4 1.41.51.59.19 1.12.16 1.54.1.47-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.2-.06-.1-.23-.16-.48-.29z"/>
+                            </svg>
+
+                        </span>
+
+                        <input
+                            type="tel"
+                            id="no_wa"
+                            name="no_wa"
+                            placeholder="No WA Editor"
+                            value="<?= e($editor['no_wa'] ?? '') ?>"
+                            pattern="\+?[0-9]{8,15}"
+                            maxlength="16"
+                            required
+                        >
+
+                    </div>
 
                     <button type="submit" class="whatsapp-btn">
                         Simpan
@@ -234,15 +248,31 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         value="instagram"
                     >
 
-                    <input
-                        type="text"
-                        id="username_ig"
-                        name="username_ig"
-                        placeholder="Username Instagram Editor"
-                        value="<?= e($editor['username_ig'] ?? '') ?>"
-                        maxlength="30"
-                        required
-                    >
+                    <!-- kolom input username instagram -->
+                    <div class="contact-input-wrapper">
+
+                        <!-- ikon instagram -->
+                        <span class="contact-icon instagram-icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                                <circle cx="12" cy="12" r="4"/>
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                            </svg>
+
+                        </span>
+
+                        <input
+                            type="text"
+                            id="username_ig"
+                            name="username_ig"
+                            placeholder="Instagram Editor"
+                            value="<?= e($editor['username_ig'] ?? '') ?>"
+                            maxlength="30"
+                            required
+                        >
+
+                    </div>
 
                     <button type="submit" class="instagram-btn">
                         Simpan
@@ -281,7 +311,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         type="text"
                         id="search-input"
                         class="search-input"
-                        placeholder="🔍 Cari nama jasa yang ingin dikelola"
+                        placeholder="🔍 Cari jasa yang ingin dikelola"
                         autocomplete="off"
                     >
 
@@ -314,10 +344,27 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                         <?php foreach ($data_jasa as $jasa): ?>
 
+                            <?php
+                            // menyiapkan format tanggal untuk pencarian
+                            $tanggal_upload = date(
+                                'd-m-Y',
+                                strtotime($jasa['tanggal_upload'])
+                            );
+
+                            $tanggal_iso = date(
+                                'Y-m-d',
+                                strtotime($jasa['tanggal_upload'])
+                            );
+                            ?>
+
                             <!-- kartu informasi detail jasa -->
                             <div
                                 class="service-card"
                                 data-nama="<?= e($jasa['nama_jasa']) ?>"
+                                data-harga="<?= e($jasa['harga_jasa']) ?>"
+                                data-estimasi="<?= e($jasa['estimasi_pengerjaan']) ?>"
+                                data-tanggal="<?= e($tanggal_upload) ?>"
+                                data-tanggal-iso="<?= e($tanggal_iso) ?>"
                             >
 
                                 <!-- gambar portofolio jasa -->
@@ -383,7 +430,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <strong>Estimasi Pengerjaan:</strong><br>
 
-                                        <?= e($jasa['estimasi_pengerjaan']) ?> hari
+                                        <?= e($jasa['estimasi_pengerjaan']) ?> Hari
 
                                     </p>
 
@@ -391,7 +438,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <strong>Tanggal Upload:</strong><br>
 
-                                        <?= e(date('d-m-Y', strtotime($jasa['tanggal_upload']))) ?>
+                                        <?= e($tanggal_upload) ?>
 
                                     </p>
 
@@ -538,24 +585,50 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 // mengambil kata kunci pencarian
                 const kataKunci = this.value.toLowerCase().trim();
 
+                // mengambil angka dari kata kunci pencarian
+                const angkaKataKunci = kataKunci.replace(/\D/g, '');
+
                 // menghitung jumlah jasa yang ditemukan
                 let jumlahDitemukan = 0;
 
-                // memeriksa nama setiap jasa
+                // memeriksa informasi setiap jasa
                 serviceCards.forEach(function (card) {
 
                     const namaJasa = card.dataset.nama.toLowerCase();
+                    const hargaJasa = card.dataset.harga;
+                    const estimasiJasa = card.dataset.estimasi.toLowerCase();
+                    const tanggalJasa = card.dataset.tanggal;
+                    const tanggalIso = card.dataset.tanggalIso;
 
-                    if (namaJasa.includes(kataKunci)) {
+                    // memeriksa kecocokan nama jasa
+                    const cocokNama = namaJasa.includes(kataKunci);
 
-                        // menampilkan kartu jasa yang sesuai
+                    // memeriksa kecocokan harga jasa
+                    const cocokHarga = angkaKataKunci !== '' &&
+                        hargaJasa.includes(angkaKataKunci);
+
+                    // memeriksa kecocokan estimasi pengerjaan
+                    const cocokEstimasi = estimasiJasa.includes(kataKunci);
+
+                    // memeriksa kecocokan tanggal upload
+                    const cocokTanggal =
+                        tanggalJasa.includes(kataKunci) ||
+                        tanggalIso.includes(kataKunci);
+
+                    // menampilkan kartu jika salah satu informasi cocok
+                    if (
+                        kataKunci === '' ||
+                        cocokNama ||
+                        cocokHarga ||
+                        cocokEstimasi ||
+                        cocokTanggal
+                    ) {
+
                         card.style.display = 'flex';
-
                         jumlahDitemukan++;
 
                     } else {
 
-                        // menyembunyikan kartu jasa yang tidak sesuai
                         card.style.display = 'none';
 
                     }
@@ -646,6 +719,10 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 if (lightbox.style.display === 'flex') {
                     tutupGambar();
+                }
+
+                if (descriptionModal.style.display === 'flex') {
+                    tutupDeskripsi();
                 }
 
             }

@@ -39,6 +39,17 @@ body {
     margin: 0 auto;
 }
 
+/* tombol navigasi di luar kartu utama */
+.management-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
 /* kartu kategori jasa */
 .category-card {
     width: 100%;
@@ -72,96 +83,36 @@ body {
     font-weight: 600;
 }
 
-/* judul form */
-.form-title {
-    margin-bottom: 14px;
-    color: #FFFFFF;
-    font-size: 16px;
-    font-weight: 600;
-}
-
-/* pengaturan dasar tombol dan link */
-button,
-a {
-    font-family: inherit;
-    font-size: 13px;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-/* posisi tombol customer dan logout */
-.top-actions {
+/* susunan utama form kategori jasa */
+.management-layout {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    gap: 14px;
     width: 100%;
-    margin-top: 5px;
-    margin-bottom: 18px;
 }
 
-/* tombol cek halaman customer dan batal edit */
-.back-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: fit-content;
-    margin: 0;
-    padding: 10px 16px;
-    background: #22262F;
-    color: white;
-    border: 1px solid #383D49;
-    border-radius: 7px;
-    text-align: center;
-    outline: none;
-}
-
-/* efek hover tombol */
-.back-btn:hover,
-.back-btn:focus,
-.back-btn:active {
-    background: #22262F;
-    border-color: #1877F2;
-    outline: none;
-}
-
-/* tombol logout */
-.logout-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: fit-content;
+/* bagian form kategori jasa */
+.management-left {
     min-width: 0;
-    margin: 0;
-    padding: 10px 16px;
-    background: #D93636;
-    color: white;
-    border: 1px solid #D93636;
-    border-radius: 7px;
-    text-align: center;
-    white-space: nowrap;
-}
-
-/* efek hover tombol logout */
-.logout-btn:hover {
-    background: #B92727;
-    border-color: #B92727;
-}
-
-/* kelompok input form kategori jasa */
-.form-group {
     display: flex;
-    align-items: stretch;
+    flex-direction: column;
     gap: 10px;
     width: 100%;
-    margin-bottom: 20px;
 }
 
-/* kolom input form */
-.form-group input {
-    flex: 1 1 0;
+/* kelompok input dan tombol form */
+.management-form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* kolom input kategori jasa */
+.management-form input {
     min-width: 0;
-    width: 0;
+    width: 50%;
     padding: 12px 14px;
     background: #22262F;
     border: 1px solid #383D49;
@@ -174,21 +125,33 @@ a {
 }
 
 /* warna teks placeholder */
-.form-group input::placeholder {
+.management-form input::placeholder {
     color: #777E8B;
 }
 
 /* efek fokus kolom input */
-.form-group input:focus {
+.management-form input:focus {
     border-color: #1877F2;
 }
 
-/* tombol submit form */
+/* pengaturan dasar tombol dan link */
+button,
+a {
+    font-family: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* tombol tambah dan simpan perubahan */
 .submit-btn {
-    flex: 1 1 0;
-    min-width: 0;
-    width: 0;
-    padding: 12px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: calc(50% - 10px);
+    min-height: 38px;
+    padding: 10px;
     background: #1877F2;
     border: none;
     border-radius: 7px;
@@ -197,9 +160,82 @@ a {
     white-space: nowrap;
 }
 
-/* efek hover tombol submit */
+/* efek hover tombol tambah */
 .submit-btn:hover {
     background: #0F65D4;
+}
+
+/* tombol batal edit */
+.cancel-edit-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    min-height: 38px;
+    padding: 10px;
+    background: #22262F;
+    color: white;
+    border: 1px solid #383D49;
+    border-radius: 7px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* efek hover tombol batal edit */
+.cancel-edit-btn:hover,
+.cancel-edit-btn:focus,
+.cancel-edit-btn:active {
+    background: #22262F;
+    border-color: #1877F2;
+    outline: none;
+}
+
+/* tombol cek halaman customer */
+.back-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    min-height: 38px;
+    padding: 10px 14px;
+    background: #22262F;
+    color: white;
+    border: 1px solid #383D49;
+    border-radius: 7px;
+    text-align: center;
+    outline: none;
+    white-space: nowrap;
+}
+
+/* efek hover tombol customer */
+.back-btn:hover,
+.back-btn:focus,
+.back-btn:active {
+    background: #22262F;
+    border-color: #1877F2;
+    outline: none;
+}
+
+/* tombol statistik kunjungan */
+.statistics-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    min-height: 38px;
+    padding: 10px 14px;
+    background: #22262F;
+    color: #FFFFFF;
+    border: 1px solid #383D49;
+    border-radius: 7px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* efek hover tombol statistik */
+.statistics-btn:hover {
+    background: #22262F;
+    border-color: #1877F2;
 }
 
 /* bagian daftar kategori jasa */
@@ -378,6 +414,146 @@ a {
     line-height: 1.6;
 }
 
+/* latar belakang pop-up statistik */
+.statistics-modal {
+    position: relative;
+    overflow: visible;
+    width: min(500px, calc(100% - 40px));
+    max-height: 80vh;
+    margin: auto;
+    padding: 0;
+    border: 1px solid #383D49;
+    border-radius: 10px;
+    background: #1E222B;
+    color: #FFFFFF;
+}
+
+/* latar belakang luar pop-up */
+.statistics-modal::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* bagian atas pop-up */
+.statistics-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 16px 65px 14px 20px;
+    border-bottom: none;
+}
+
+/* judul pop-up */
+.statistics-header h2 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* tombol tutup pop-up di dalam pojok kanan atas */
+.statistics-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #383D49;
+    border-radius: 6px;
+    background: #22262F;
+    color: #FFFFFF;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* efek hover tombol tutup */
+.statistics-close:hover {
+    background: #383D49;
+    color: #FFFFFF;
+}
+
+/* isi pop-up */
+.statistics-content {
+    max-height: 55vh;
+    padding: 8px 20px 20px;
+    overflow-y: auto;
+}
+
+/* daftar statistik */
+.statistics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* item statistik */
+.statistics-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 15px;
+    border: 1px solid #383D49;
+    border-radius: 7px;
+    background: #22262F;
+}
+
+/* informasi statistik */
+.statistics-info {
+    flex: 1;
+    min-width: 0;
+}
+
+/* nama kategori pada statistik */
+.statistics-name {
+    margin: 0 0 6px;
+    color: #F3F4F6;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* jumlah kunjungan */
+.statistics-count {
+    flex-shrink: 0;
+    color: #A0A5B1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* form reset statistik */
+.reset-statistics-form {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* tombol reset kunjungan */
+.reset-statistics-btn {
+    padding: 8px 11px;
+    background: #D93636;
+    border: none;
+    border-radius: 5px;
+    color: #FFFFFF;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* efek hover tombol reset */
+.reset-statistics-btn:hover {
+    background: #B92727;
+}
+
+/* pesan jika belum ada kategori */
+.statistics-empty {
+    margin: 10px 0;
+    color: #AAB0BC;
+    font-size: 14px;
+    text-align: center;
+}
+
 /* efek fokus pada tombol dan link */
 button:focus-visible,
 a:focus-visible {
@@ -387,14 +563,17 @@ a:focus-visible {
 
 /* penyesuaian tampilan tablet */
 @media (max-width: 900px) {
+
     .page-container {
         width: calc(100% - 40px);
         padding: 30px 0;
     }
+
 }
 
 /* penyesuaian tampilan smartphone */
 @media (max-width: 600px) {
+
     .page-container {
         width: calc(100% - 24px);
         padding: 20px 0;
@@ -409,6 +588,48 @@ a:focus-visible {
         margin-bottom: 18px;
     }
 
+    /* mempertahankan tombol navigasi dalam satu baris jika memungkinkan */
+    .management-right {
+        gap: 6px;
+    }
+
+    /* mempertahankan input dan tombol tambah dalam satu baris */
+    .management-form {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .management-form input {
+        width: 50%;
+        padding: 11px 8px;
+        font-size: 12px;
+    }
+
+    .management-form .submit-btn {
+        width: calc(50% - 8px);
+        min-height: 36px;
+        padding: 8px 5px;
+        font-size: 10px;
+    }
+
+    .cancel-edit-btn {
+        width: 50%;
+        min-height: 36px;
+        padding: 8px 5px;
+        font-size: 10px;
+    }
+
+    /* menyesuaikan ukuran tombol navigasi */
+    .management-right .back-btn,
+    .management-right .statistics-btn {
+        min-height: 36px;
+        padding: 8px 7px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
     .category-item {
         align-items: flex-start;
         flex-direction: column;
@@ -420,13 +641,43 @@ a:focus-visible {
         width: 100%;
     }
 
-    .form-group {
-        gap: 8px;
+    .statistics-modal {
+        width: calc(100% - 32px);
     }
 
-    .form-group input,
-    .submit-btn {
-        padding: 11px 8px;
-        font-size: 13px;
+    .statistics-header {
+        padding: 14px 55px 14px 15px;
     }
+
+    .statistics-header h2 {
+        font-size: 18px;
+    }
+
+    /* penyesuaian tombol x di dalam popup */
+    .statistics-close {
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        font-size: 23px;
+    }
+
+    .statistics-content {
+        padding: 8px 15px 15px;
+    }
+
+    .statistics-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .reset-statistics-form {
+        width: 100%;
+    }
+
+    .reset-statistics-btn {
+        width: 100%;
+    }
+
 }

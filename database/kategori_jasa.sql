@@ -1,3 +1,4 @@
+-- membuat tabel kategori jasa
 create table kategori_jasa (
 
     id_kategori_jasa serial primary key,

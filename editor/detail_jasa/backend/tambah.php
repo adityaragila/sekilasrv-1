@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // mengamankan data sebelum ditampilkan
 function e($nilai)
@@ -28,9 +28,9 @@ if ($id_kategori_jasa <= 0) {
 
 // mengambil nama kategori jasa dari database
 $stmt = $pdo->prepare("
-    SELECT nama_kategori
-    FROM kategori_jasa
-    WHERE id_kategori_jasa = ?
+    select nama_kategori
+    from kategori_jasa
+    where id_kategori_jasa = ?
 ");
 
 $stmt->execute([$id_kategori_jasa]);

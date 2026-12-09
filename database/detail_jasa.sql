@@ -1,3 +1,4 @@
+-- membuat tabel detail_jasa
 create table detail_jasa (
     
     id_detail_jasa serial primary key,
@@ -10,9 +11,11 @@ create table detail_jasa (
     estimasi_pengerjaan integer not null check (estimasi_pengerjaan >= 1),
     tanggal_upload date not null default current_date,
 
+    -- relasi ke tabel kategori jasa
     foreign key (id_kategori_jasa)
         references kategori_jasa(id_kategori_jasa),
-
+    
+    -- relasi ke tabel editor
     foreign key (id_editor)
         references editor(id_editor)
 );

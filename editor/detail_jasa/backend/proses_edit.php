@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // mengarahkan kembali ke halaman edit jika terjadi kesalahan
 function kembaliDenganError($id_detail_jasa, $id_kategori_jasa)
@@ -55,11 +55,12 @@ if (
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 
-// memeriksa kelengkapan data jasa
+// memeriksa kelengkapan dan panjang nama jasa
 if (
     $id_detail_jasa <= 0 ||
     $id_kategori_jasa <= 0 ||
-    $nama_jasa === ''
+    $nama_jasa === '' ||
+    mb_strlen($nama_jasa) > 100
 ) {
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
@@ -122,11 +123,11 @@ $estimasi_db = (int) $estimasi_normal;
 
 // mengambil data jasa berdasarkan kepemilikan editor
 $stmt = $pdo->prepare("
-    SELECT id_detail_jasa, gambar_portofolio
-    FROM detail_jasa
-    WHERE id_detail_jasa = ?
-    AND id_editor = ?
-    AND id_kategori_jasa = ?
+    select id_detail_jasa, gambar_portofolio
+    from detail_jasa
+    where id_detail_jasa = ?
+    and id_editor = ?
+    and id_kategori_jasa = ?
 ");
 
 $stmt->execute([
@@ -237,15 +238,15 @@ try {
 
     // memperbarui data jasa di database
     $stmt = $pdo->prepare("
-        UPDATE detail_jasa
-        SET nama_jasa = ?,
+        update detail_jasa
+        set nama_jasa = ?,
             deskripsi_jasa = ?,
             harga_jasa = ?,
             estimasi_pengerjaan = ?,
             gambar_portofolio = ?
-        WHERE id_detail_jasa = ?
-        AND id_editor = ?
-        AND id_kategori_jasa = ?
+        where id_detail_jasa = ?
+        and id_editor = ?
+        and id_kategori_jasa = ?
     ");
 
     $stmt->execute([

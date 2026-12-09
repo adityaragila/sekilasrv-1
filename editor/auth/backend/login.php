@@ -1,8 +1,3 @@
-<?php
-// memulai session
-session_start();
-?>
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -46,6 +41,8 @@ session_start();
                             name="username"
                             placeholder="Masukkan username"
                             autocomplete="username"
+                            maxlength="30"
+                            aria-label="Username"
                             required
                         >
                     </div>
@@ -58,6 +55,7 @@ session_start();
                             name="password"
                             placeholder="Masukkan password"
                             autocomplete="current-password"
+                            aria-label="Password"
                             required
                         >
                     </div>
@@ -70,7 +68,12 @@ session_start();
                 </form>
 
                 <!-- tempat menampilkan pesan kesalahan login -->
-                <div class="error-message" id="pesan-error" style="display: none;"></div>
+                <div
+                    class="error-message"
+                    id="pesan-error"
+                    style="display: none;"
+                    aria-live="polite"
+                ></div>
 
             </div>
 
@@ -99,27 +102,32 @@ session_start();
                     body: new FormData(formLogin)
                 });
 
+                // membaca hasil dari server
                 const hasil = await response.json();
 
-                // mengarahkan editor jika login berhasil
+                // memeriksa status login
                 if (hasil.status === 'berhasil') {
                     window.location.href = hasil.redirect;
                     return;
                 }
 
                 // menampilkan pesan jika login gagal
-                pesanError.textContent = hasil.pesan;
+                pesanError.textContent = hasil.pesan || 'Username atau password salah';
                 pesanError.style.display = 'block';
 
             } catch (error) {
-                // menampilkan pesan jika terjadi kesalahan
-                pesanError.textContent = 'Terjadi kesalahan. Silakan coba lagi.';
-                pesanError.style.display = 'block';
-            }
 
-            // mengaktifkan kembali tombol login
-            tombolLogin.disabled = false;
-            tombolLogin.textContent = 'Login';
+                // menampilkan pesan jika terjadi kesalahan
+                pesanError.textContent = 'Terjadi kesalahan sistem. Silakan coba lagi.';
+                pesanError.style.display = 'block';
+
+            } finally {
+
+                // mengaktifkan kembali tombol login
+                tombolLogin.disabled = false;
+                tombolLogin.textContent = 'Login';
+
+            }
         });
     </script>
 

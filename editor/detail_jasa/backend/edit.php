@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // mengamankan data sebelum ditampilkan
 function e($nilai)
@@ -23,13 +23,18 @@ $id_editor = $_SESSION['id_editor'];
 $id_detail_jasa = (int) ($_GET['id'] ?? 0);
 $id_kategori_jasa = (int) ($_GET['id_kategori_jasa'] ?? 0);
 
+// memeriksa validitas id jasa dan kategori
+if ($id_detail_jasa <= 0 || $id_kategori_jasa <= 0) {
+    die('Data jasa tidak valid.');
+}
+
 // mengambil data jasa berdasarkan id jasa, editor, dan kategori
 $stmt = $pdo->prepare("
-    SELECT *
-    FROM detail_jasa
-    WHERE id_detail_jasa = ?
-    AND id_editor = ?
-    AND id_kategori_jasa = ?
+    select *
+    from detail_jasa
+    where id_detail_jasa = ?
+    and id_editor = ?
+    and id_kategori_jasa = ?
 ");
 
 $stmt->execute([

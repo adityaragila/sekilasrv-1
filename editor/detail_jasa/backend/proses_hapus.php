@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // memeriksa metode pengiriman data
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -41,11 +41,11 @@ if ($id_detail_jasa <= 0 || $id_kategori_jasa <= 0) {
 
 // mengambil data jasa berdasarkan kepemilikan editor
 $stmt = $pdo->prepare("
-    SELECT id_detail_jasa, gambar_portofolio
-    FROM detail_jasa
-    WHERE id_detail_jasa = ?
-    AND id_editor = ?
-    AND id_kategori_jasa = ?
+    select id_detail_jasa, gambar_portofolio
+    from detail_jasa
+    where id_detail_jasa = ?
+    and id_editor = ?
+    and id_kategori_jasa = ?
 ");
 
 $stmt->execute([
@@ -71,10 +71,10 @@ try {
 
     // menghapus data jasa berdasarkan kepemilikan editor
     $stmt = $pdo->prepare("
-        DELETE FROM detail_jasa
-        WHERE id_detail_jasa = ?
-        AND id_editor = ?
-        AND id_kategori_jasa = ?
+        delete from detail_jasa
+        where id_detail_jasa = ?
+        and id_editor = ?
+        and id_kategori_jasa = ?
     ");
 
     $stmt->execute([

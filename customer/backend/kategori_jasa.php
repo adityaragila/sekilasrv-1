@@ -1,15 +1,15 @@
 <?php
 
 // menghubungkan halaman dengan database
-require_once '../../database/koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // mengambil data kategori jasa dari database
 try {
 
     $query = $pdo->query("
-        SELECT id_kategori_jasa, nama_kategori
-        FROM kategori_jasa
-        ORDER BY id_kategori_jasa ASC
+        select id_kategori_jasa, nama_kategori
+        from kategori_jasa
+        order by id_kategori_jasa asc
     ");
 
     $kategori_jasa = $query->fetchAll(PDO::FETCH_ASSOC);

@@ -61,17 +61,9 @@ body {
     margin-bottom: 20px;
 }
 
-/* label input form */
-.form-group label {
-    display: block;
-    margin-bottom: 10px;
-    color: #E5E7EB;
-    font-size: 14px;
-    font-weight: 500;
-}
-
 /* desain kolom input username dan password */
 .form-group input {
+    display: block;
     width: 100%;
     min-height: 44px;
     padding: 12px 14px;
@@ -113,7 +105,7 @@ body {
 }
 
 /* efek hover tombol login */
-.login-btn:hover {
+.login-btn:hover:not(:disabled) {
     background: #0F65D4;
 }
 
@@ -121,6 +113,12 @@ body {
 .login-btn:focus-visible {
     outline: 2px solid #1877F2;
     outline-offset: 3px;
+}
+
+/* kondisi tombol ketika proses login */
+.login-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
 /* desain pesan kesalahan login */
@@ -144,58 +142,19 @@ body {
 
 /* responsive untuk smartphone */
 @media (max-width: 600px) {
-    .hero-container {
+    .login-container {
         padding: 20px 12px;
     }
 
-    .role-card {
-        padding: 25px 16px;
+    .login-card {
+        padding: 25px 20px;
     }
 
-    .title {
-        font-size: 27px;
+    .login-card h1 {
+        font-size: 24px;
     }
 
     .subtitle {
         font-size: 13px;
-    }
-
-    .button-group {
-        flex-direction: column;
-    }
-
-    .role-btn {
-        padding: 16px;
-    }
-
-    .icon-wrapper {
-        width: 48px;
-        height: 48px;
-        font-size: 21px;
-    }
-}
-
-/* responsive untuk tablet */
-@media (max-width: 900px) {
-    .hero-container {
-        padding: 20px;
-    }
-
-    .role-card {
-        max-width: 600px;
-        padding: 32px;
-    }
-
-    .title {
-        font-size: 30px;
-    }
-
-    .button-group {
-        gap: 12px;
-    }
-
-    .role-btn {
-        padding: 16px;
-        gap: 12px;
     }
 }

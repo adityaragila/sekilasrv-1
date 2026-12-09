@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // memastikan proses hanya dilakukan melalui method post
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -40,11 +40,12 @@ if (
 }
 
 try {
+
     // memperbarui nama kategori jasa di database
     $query = $pdo->prepare(
-        "UPDATE kategori_jasa
-         SET nama_kategori = :nama_kategori
-         WHERE id_kategori_jasa = :id"
+        "update kategori_jasa
+         set nama_kategori = :nama_kategori
+         where id_kategori_jasa = :id"
     );
 
     $query->execute([
@@ -54,10 +55,11 @@ try {
 
     // memeriksa apakah kategori masih tersedia
     if ($query->rowCount() === 0) {
+
         $cek = $pdo->prepare(
-            "SELECT id_kategori_jasa
-             FROM kategori_jasa
-             WHERE id_kategori_jasa = :id"
+            "select id_kategori_jasa
+             from kategori_jasa
+             where id_kategori_jasa = :id"
         );
 
         $cek->execute([
@@ -76,7 +78,10 @@ try {
     exit;
 
 } catch (PDOException $e) {
+
     // kembali ke halaman pengelolaan jika terjadi kesalahan
     header('Location: dashboard.php');
     exit;
 }
+
+?>

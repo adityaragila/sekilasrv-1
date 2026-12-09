@@ -10,7 +10,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
 
 // memastikan proses hanya dilakukan melalui method post
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -32,10 +32,11 @@ if (!$id || $id < 1) {
 }
 
 try {
+
     // menghapus kategori jasa dari database
     $query = $pdo->prepare(
-        "DELETE FROM kategori_jasa
-         WHERE id_kategori_jasa = :id"
+        "delete from kategori_jasa
+         where id_kategori_jasa = :id"
     );
 
     $query->execute([
@@ -47,6 +48,7 @@ try {
     exit;
 
 } catch (PDOException $e) {
+
     // mencatat kesalahan ke log server
     error_log($e->getMessage());
 
@@ -54,4 +56,5 @@ try {
     header('Location: dashboard.php');
     exit;
 }
+
 ?>

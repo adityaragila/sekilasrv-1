@@ -10,7 +10,45 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
 }
 
 // menghubungkan database
-require_once '../../../database/koneksi.php';
+require_once '../../../database/db_koneksi.php';
+
+// membuat token csrf
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// memproses reset kunjungan kategori
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reset_kunjungan'])) {
+
+    // mengambil data reset
+    $idReset = filter_input(INPUT_POST, 'id_kategori_jasa', FILTER_VALIDATE_INT);
+    $token = $_POST['csrf_token'] ?? '';
+
+    // memeriksa token dan id kategori
+    if (
+        !hash_equals($_SESSION['csrf_token'], $token) ||
+        !$idReset ||
+        $idReset < 1
+    ) {
+        http_response_code(403);
+        exit('Permintaan tidak valid.');
+    }
+
+    // mereset jumlah kunjungan kategori yang dipilih
+    $queryReset = $pdo->prepare("
+        update statistik_kategori_jasa
+        set jumlah_kunjungan = 0
+        where id_kategori_jasa = :id
+    ");
+
+    $queryReset->execute([
+        'id' => $idReset
+    ]);
+
+    // kembali ke halaman dan membuka pop-up statistik
+    header('Location: dashboard.php?statistik=1');
+    exit;
+}
 
 // mengambil id kategori dari url
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -28,11 +66,11 @@ if ($id !== null) {
     }
 
     // mengambil data kategori yang akan diedit
-    $queryEdit = $pdo->prepare(
-        "SELECT id_kategori_jasa, nama_kategori
-         FROM kategori_jasa
-         WHERE id_kategori_jasa = :id"
-    );
+    $queryEdit = $pdo->prepare("
+        select id_kategori_jasa, nama_kategori
+        from kategori_jasa
+        where id_kategori_jasa = :id
+    ");
 
     $queryEdit->execute([
         'id' => $id
@@ -49,12 +87,17 @@ if ($id !== null) {
     $modeEdit = true;
 }
 
-// mengambil seluruh daftar kategori jasa
-$query = $pdo->query(
-    "SELECT id_kategori_jasa, nama_kategori
-     FROM kategori_jasa
-     ORDER BY id_kategori_jasa ASC"
-);
+// mengambil seluruh daftar kategori beserta jumlah kunjungan
+$query = $pdo->query("
+    select
+        kj.id_kategori_jasa,
+        kj.nama_kategori,
+        coalesce(skj.jumlah_kunjungan, 0) as jumlah_kunjungan
+    from kategori_jasa kj
+    left join statistik_kategori_jasa skj
+        on kj.id_kategori_jasa = skj.id_kategori_jasa
+    order by kj.id_kategori_jasa asc
+");
 
 $daftarKategori = $query->fetchAll(PDO::FETCH_ASSOC);
 
@@ -89,8 +132,8 @@ function e($nilai)
 
         <div class="content-container">
 
-            <!-- tombol navigasi halaman -->
-            <div class="top-actions">
+            <!-- tombol navigasi di luar kartu utama -->
+            <div class="management-right">
 
                 <a
                     href="../../../customer/backend/kategori_jasa.php"
@@ -101,13 +144,13 @@ function e($nilai)
                     Cek Halaman Customer
                 </a>
 
-                <a
-                    href="../../auth/backend/proses_logout.php"
-                    class="logout-btn"
-                    onclick="return confirm('Apakah anda ingin logout?')"
+                <button
+                    type="button"
+                    class="statistics-btn"
+                    id="openStatistics"
                 >
-                    Logout
-                </a>
+                    Lihat Statistik Kunjungan
+                </button>
 
             </div>
 
@@ -120,69 +163,75 @@ function e($nilai)
 
                 </div>
 
-                <!-- form edit kategori jasa -->
-                <?php if ($modeEdit): ?>
+                <!-- bagian form kategori jasa -->
+                <div class="management-layout">
 
-                    <h2 class="form-title">Mengubah Nama Kategori</h2>
+                    <div class="management-left">
 
-                    <form action="proses_edit.php" method="POST">
+                        <?php if ($modeEdit): ?>
 
-                        <input
-                            type="hidden"
-                            name="id_kategori_jasa"
-                            value="<?= (int) $kategoriEdit['id_kategori_jasa'] ?>"
-                        >
+                            <!-- form edit kategori jasa -->
+                            <form action="proses_edit.php" method="POST">
 
-                        <div class="form-group">
+                                <input
+                                    type="hidden"
+                                    name="id_kategori_jasa"
+                                    value="<?= (int) $kategoriEdit['id_kategori_jasa'] ?>"
+                                >
 
-                            <input
-                                type="text"
-                                id="nama_kategori"
-                                name="nama_kategori"
-                                value="<?= e($kategoriEdit['nama_kategori']) ?>"
-                                maxlength="100"
-                                required
-                            >
+                                <div class="management-form">
 
-                            <button type="submit" class="submit-btn">
-                                Simpan Perubahan
-                            </button>
+                                    <input
+                                        type="text"
+                                        id="nama_kategori"
+                                        name="nama_kategori"
+                                        value="<?= e($kategoriEdit['nama_kategori']) ?>"
+                                        maxlength="100"
+                                        required
+                                    >
 
-                        </div>
+                                    <button type="submit" class="submit-btn">
+                                        Simpan Perubahan
+                                    </button>
 
-                    </form>
+                                </div>
 
-                    <a href="dashboard.php" class="back-btn">
-                        Batal Edit
-                    </a>
+                            </form>
 
-                <!-- form tambah kategori jasa -->
-                <?php else: ?>
+                            <!-- tombol batal edit -->
+                            <a href="dashboard.php" class="cancel-edit-btn">
+                                Batal Edit
+                            </a>
 
-                    <h2 class="form-title">Tambah Kategori Jasa</h2>
+                        <?php else: ?>
 
-                    <form action="proses_tambah.php" method="POST">
+                            <!-- form tambah kategori jasa -->
+                            <form action="proses_tambah.php" method="POST">
 
-                        <div class="form-group">
+                                <div class="management-form">
 
-                            <input
-                                type="text"
-                                id="nama_kategori"
-                                name="nama_kategori"
-                                placeholder="Contoh: Design Logo"
-                                maxlength="100"
-                                required
-                            >
+                                    <input
+                                        type="text"
+                                        id="nama_kategori"
+                                        name="nama_kategori"
+                                        placeholder="Tambah kategori jasa"
+                                        maxlength="100"
+                                        required
+                                    >
 
-                            <button type="submit" class="submit-btn">
-                                Tambah
-                            </button>
+                                    <button type="submit" class="submit-btn">
+                                        Tambah
+                                    </button>
 
-                        </div>
+                                </div>
 
-                    </form>
+                            </form>
 
-                <?php endif; ?>
+                        <?php endif; ?>
+
+                    </div>
+
+                </div>
 
                 <!-- menampilkan daftar kategori jasa -->
                 <div class="category-list" id="categoryList">
@@ -304,7 +353,99 @@ function e($nilai)
 
     </div>
 
-    <!-- fitur pencarian kategori berdasarkan nama dan nomor urut -->
+    <!-- pop-up statistik kunjungan kategori jasa -->
+    <dialog class="statistics-modal" id="statisticsModal">
+
+        <!-- tombol tutup pop-up di dalam pojok kanan atas -->
+        <button
+            type="button"
+            class="statistics-close"
+            id="closeStatistics"
+            aria-label="Tutup statistik"
+        >
+            &times;
+        </button>
+
+        <div class="statistics-header">
+
+            <h2>Statistik Kunjungan</h2>
+
+        </div>
+
+        <div class="statistics-content">
+
+            <?php if (!empty($daftarKategori)): ?>
+
+                <div class="statistics-list">
+
+                    <?php foreach ($daftarKategori as $kategori): ?>
+
+                        <!-- informasi kunjungan setiap kategori -->
+                        <div class="statistics-item">
+
+                            <div class="statistics-info">
+
+                                <p class="statistics-name">
+                                    <?= e($kategori['nama_kategori']) ?>
+                                </p>
+
+                                <span class="statistics-count">
+                                    <?= (int) $kategori['jumlah_kunjungan'] ?> kunjungan
+                                </span>
+
+                            </div>
+
+                            <!-- form reset kunjungan kategori -->
+                            <form
+                                action="dashboard.php"
+                                method="POST"
+                                class="reset-statistics-form"
+                                onsubmit="return confirm('Apakah anda ingin mereset statistik kunjungan ini?')"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="<?= e($_SESSION['csrf_token']) ?>"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="id_kategori_jasa"
+                                    value="<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                >
+
+                                <button
+                                    type="submit"
+                                    name="reset_kunjungan"
+                                    value="1"
+                                    class="reset-statistics-btn"
+                                >
+                                    Reset Kunjungan
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            <?php else: ?>
+
+                <!-- pesan jika belum ada kategori -->
+                <p class="statistics-empty">
+                    Belum ada statistik kunjungan.
+                </p>
+
+            <?php endif; ?>
+
+        </div>
+
+    </dialog>
+
+    <!-- fitur pencarian dan pop-up statistik -->
     <script>
 
         // mengambil elemen halaman
@@ -351,7 +492,6 @@ function e($nilai)
                     if (cocokNomor || cocokNama) {
 
                         item.style.display = '';
-
                         jumlahDitemukan++;
 
                     } else {
@@ -386,6 +526,50 @@ function e($nilai)
                 });
 
             });
+
+        }
+
+        // mengambil elemen pop-up statistik
+        const statisticsModal = document.getElementById('statisticsModal');
+        const openStatistics = document.getElementById('openStatistics');
+        const closeStatistics = document.getElementById('closeStatistics');
+
+        // membuka pop-up statistik
+        if (openStatistics && statisticsModal) {
+
+            openStatistics.addEventListener('click', function () {
+                statisticsModal.showModal();
+            });
+
+        }
+
+        // menutup pop-up melalui tombol x
+        if (closeStatistics && statisticsModal) {
+
+            closeStatistics.addEventListener('click', function () {
+                statisticsModal.close();
+            });
+
+        }
+
+        // mencegah pop-up tertutup melalui tombol esc
+        if (statisticsModal) {
+
+            statisticsModal.addEventListener('cancel', function (event) {
+                event.preventDefault();
+            });
+
+        }
+
+        // membuka kembali pop-up setelah reset kunjungan
+        const parameterUrl = new URLSearchParams(window.location.search);
+
+        if (parameterUrl.get('statistik') === '1' && statisticsModal) {
+
+            statisticsModal.showModal();
+
+            // membersihkan parameter url
+            window.history.replaceState({}, document.title, window.location.pathname);
 
         }
 
