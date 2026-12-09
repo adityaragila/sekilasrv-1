@@ -95,31 +95,16 @@ if (
 // mengubah harga menjadi tipe integer
 $harga_db = (int) $harga_normal;
 
-// memeriksa format estimasi pengerjaan agar hanya berisi angka
-if (!preg_match('/^\d+$/D', $estimasi)) {
-    kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
-}
-
-// memeriksa batas minimum dan maksimum estimasi pengerjaan
-$estimasi_normal = ltrim($estimasi, '0');
-
-if ($estimasi_normal === '') {
-    $estimasi_normal = '0';
-}
-
+// memeriksa estimasi pengerjaan sebagai teks maksimal 30 karakter
 if (
-    $estimasi_normal === '0' ||
-    strlen($estimasi_normal) > 10 ||
-    (
-        strlen($estimasi_normal) === 10 &&
-        strcmp($estimasi_normal, '2147483647') > 0
-    )
+    $estimasi === '' ||
+    mb_strlen($estimasi) > 30
 ) {
     kembaliDenganError($id_detail_jasa, $id_kategori_jasa);
 }
 
-// mengubah estimasi pengerjaan menjadi tipe integer
-$estimasi_db = (int) $estimasi_normal;
+// menyimpan estimasi pengerjaan sebagai teks
+$estimasi_db = $estimasi;
 
 // mengambil data jasa berdasarkan kepemilikan editor
 $stmt = $pdo->prepare("
@@ -265,10 +250,27 @@ try {
 
     // menghapus gambar lama setelah perubahan berhasil
     if ($ada_gambar_baru && !empty($gambar_lama)) {
-        $lokasi_gambar_lama = __DIR__ . '/../../' . $gambar_lama;
 
-        if (is_file($lokasi_gambar_lama)) {
-            unlink($lokasi_gambar_lama);
+        // menentukan lokasi folder gambar yang benar
+        $folder_gambar = dirname(__DIR__, 2) . '/gambar_portofolio/';
+
+        // mengambil nama file dari path gambar lama
+        $nama_file = basename(str_replace('\\', '/', $gambar_lama));
+
+        // memastikan gambar berasal dari folder portofolio
+        if (
+            str_starts_with($gambar_lama, 'editor/gambar_portofolio/') &&
+            $nama_file !== ''
+        ) {
+            $lokasi_gambar_lama = $folder_gambar . $nama_file;
+
+            // menghapus gambar lama jika masih tersedia
+            if (
+                is_file($lokasi_gambar_lama) &&
+                !unlink($lokasi_gambar_lama)
+            ) {
+                error_log('Gagal menghapus gambar lama: ' . $lokasi_gambar_lama);
+            }
         }
     }
 

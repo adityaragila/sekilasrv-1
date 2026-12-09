@@ -29,6 +29,7 @@ body {
 .dashboard-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     align-items: start;
     gap: 20px;
     width: 100%;
@@ -37,11 +38,13 @@ body {
 /* panel informasi halaman */
 .action-header {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
     min-width: 0;
     padding: 20px 25px;
+    margin: 0 auto;
     background: #1E222B;
     border: 1px solid #383D49;
     border-radius: 7px;
@@ -72,33 +75,45 @@ body {
     white-space: normal;
 }
 
-/* kelompok tombol di sebelah kanan */
+/* kelompok tombol di sebelah kanan judul */
 .action-buttons {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-left: auto;
+    gap: 12px;
+    margin-left: 30px;
+    min-width: 0;
+}
+
+/* pengaturan umum tombol header */
+.back-btn,
+.whatsapp-btn,
+.instagram-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    width: max-content;
+    min-height: 39px;
+    padding: 10px 12px;
+    color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: normal;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 /* tombol kembali ke kategori jasa */
 .back-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: max-content;
-    min-height: 39px;
-    padding: 10px 14px;
     background: #1877F2;
-    color: #FFFFFF;
-    border: 1px solid #1877F2;
-    border-radius: 7px;
-    font-size: 13px;
-    text-decoration: none;
-    text-align: center;
-    white-space: nowrap;
-    transition: background-color 0.2s, border-color 0.2s;
+    border-color: #1877F2;
 }
 
 .back-btn:hover {
@@ -108,21 +123,8 @@ body {
 
 /* tombol whatsapp editor */
 .whatsapp-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: max-content;
-    min-height: 39px;
-    padding: 10px 14px;
     background: #00AA13;
-    color: #FFFFFF;
-    border: 1px solid #00AA13;
-    border-radius: 7px;
-    font-size: 13px;
-    text-decoration: none;
-    text-align: center;
-    white-space: nowrap;
-    transition: background-color 0.2s, border-color 0.2s;
+    border-color: #00AA13;
 }
 
 .whatsapp-btn:hover {
@@ -132,26 +134,22 @@ body {
 
 /* tombol instagram editor */
 .instagram-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: max-content;
-    min-height: 39px;
-    padding: 10px 14px;
     background: #E1306C;
-    color: #FFFFFF;
-    border: 1px solid #E1306C;
-    border-radius: 7px;
-    font-size: 13px;
-    text-decoration: none;
-    text-align: center;
-    white-space: nowrap;
-    transition: background-color 0.2s, border-color 0.2s;
+    border-color: #E1306C;
 }
 
 .instagram-btn:hover {
     background: #C13584;
     border-color: #C13584;
+}
+
+/* ukuran logo pada tombol kontak */
+.whatsapp-btn svg,
+.instagram-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
 /* bagian utama daftar jasa */
@@ -161,6 +159,9 @@ body {
     position: relative;
     min-width: 0;
     width: 100%;
+
+    /* menghitung lebar satu kartu jasa */
+    --card-width: calc((100% - 80px) / 5);
 }
 
 /* baris pencarian jasa */
@@ -175,7 +176,7 @@ body {
 
 /* input pencarian jasa */
 .search-input {
-    width: calc((100% - 80px) / 5);
+    width: var(--card-width);
     max-width: 100%;
     height: 39px;
     padding: 10px;
@@ -307,7 +308,7 @@ body {
     color: #1877F2;
     border: none;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     text-align: left;
@@ -338,58 +339,59 @@ body {
     background: rgba(0, 0, 0, 0.8);
 }
 
-/* pembungkus kotak deskripsi dan tombol x */
-.description-modal-wrapper {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: center;
-    width: 100%;
-    max-width: 95%;
-    max-height: 90%;
-    gap: 8px;
-}
-
 /* kotak yang menampilkan deskripsi jasa */
 .description-modal-content {
     display: flex;
+    position: relative;
     flex-direction: column;
     width: 100%;
     max-width: 600px;
     max-height: 80vh;
     background: #1E222B;
-    border: none;
+    border: 1px solid #383D49;
     border-radius: 7px;
     overflow: hidden;
 }
 
-/* tombol x di luar pojok kanan atas kotak deskripsi */
+/* tombol x di pojok kanan atas popup */
 .description-modal-close {
     display: flex;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
     justify-content: center;
     align-items: center;
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     background: #22262F;
     color: #FFFFFF;
     border: 1px solid #383D49;
     border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 30px;
+    font-size: 27px;
     line-height: 1;
     cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
-.description-modal-close:hover {
-    background: #D93636;
-    border-color: #D93636;
+/* efek hover dan saat tombol x ditekan */
+.description-modal-close:hover,
+.description-modal-close:active {
+    background: #383D49;
+    border-color: #383D49;
+}
+
+/* menghilangkan garis fokus tombol x */
+.description-modal-close:focus-visible {
+    outline: none;
 }
 
 /* judul popup deskripsi jasa */
 .description-modal-title {
-    padding: 24px 24px 10px;
+    padding: 24px 60px 10px 24px;
     color: #FFFFFF;
     font-size: 20px;
     font-weight: 600;
@@ -423,6 +425,7 @@ body {
     color: #A0A5B1;
     font-size: 18px;
     font-weight: normal;
+    line-height: 1.5;
 }
 
 /* mengatur posisi pesan hasil pencarian */
@@ -431,14 +434,16 @@ body {
     top: 57px;
     left: 50%;
     z-index: 1;
-    width: calc((100% - 80px) / 5);
+    width: var(--card-width);
     transform: translateX(-50%);
 }
 
 /* menyesuaikan lebar pesan ketika belum ada jasa */
 #empty-message {
-    width: calc((100% - 80px) / 5);
+    width: var(--card-width);
+    max-width: 100%;
     margin: 0 auto;
+    padding: 18px 20px;
 }
 
 /* tampilan lightbox */
@@ -505,33 +510,30 @@ body {
     cursor: pointer;
 }
 
-.lightbox-close:hover {
-    background: #D93636;
-    border-color: #D93636;
+/* efek hover dan saat tombol x ditekan */
+.lightbox-close:hover,
+.lightbox-close:active {
+    background: #383D49;
+    border-color: #383D49;
 }
 
-/* indikator fokus satu garis pada tombol dan tautan */
-a:focus,
+/* mengatur tampilan fokus pada tautan dan tombol */
 a:focus-visible,
-button:focus,
 button:focus-visible {
-    outline: none;
-    border-color: #1877F2;
+    outline: 2px solid #1877F2;
+    outline-offset: 3px;
 }
 
 /* menyesuaikan tampilan pada layar sedang */
 @media (max-width: 1200px) {
 
+    .portfolio-content {
+        --card-width: calc((100% - 36px) / 3);
+    }
+
     .service-list {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
-    }
-
-    /* menyesuaikan lebar pencarian dan pesan */
-    .search-input,
-    #search-empty,
-    #empty-message {
-        width: calc((100% - 36px) / 3);
     }
 
 }
@@ -539,16 +541,13 @@ button:focus-visible {
 /* menyesuaikan tampilan pada layar tablet */
 @media (max-width: 900px) {
 
+    .portfolio-content {
+        --card-width: calc((100% - 15px) / 2);
+    }
+
     .service-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
-    }
-
-    /* menyesuaikan lebar pencarian dan pesan */
-    .search-input,
-    #search-empty,
-    #empty-message {
-        width: calc((100% - 15px) / 2);
     }
 
 }
@@ -574,17 +573,23 @@ button:focus-visible {
 /* menyesuaikan tampilan pada smartphone */
 @media (max-width: 600px) {
 
+    .portfolio-content {
+        --card-width: 100%;
+    }
+
     .container {
         width: calc(100% - 24px);
         padding: 12px 0;
     }
 
     .action-header {
+        justify-self: stretch;
         flex-direction: column;
-        align-items: stretch;
+        align-items: flex-start;
         width: 100%;
         padding: 18px;
-        gap: 12px;
+        margin: 0;
+        gap: 16px;
     }
 
     .page-header {
@@ -597,17 +602,21 @@ button:focus-visible {
     }
 
     .action-buttons {
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: wrap;
         width: 100%;
         margin-left: 0;
-        gap: 12px;
+        gap: 10px;
     }
 
     .back-btn,
     .whatsapp-btn,
     .instagram-btn {
-        width: 100%;
+        width: max-content;
+        max-width: 100%;
+        white-space: normal;
     }
 
     .search-row {
@@ -615,7 +624,6 @@ button:focus-visible {
         margin-bottom: 15px;
     }
 
-    /* menyesuaikan lebar pencarian dan pesan */
     .search-input,
     #search-empty,
     #empty-message {
@@ -644,14 +652,13 @@ button:focus-visible {
         font-size: 15px;
     }
 
+    .read-more-btn {
+        font-size: 15px;
+    }
+
     /* menyesuaikan tampilan popup deskripsi pada smartphone */
     .description-modal {
         padding: 12px;
-    }
-
-    .description-modal-wrapper {
-        max-width: 100%;
-        gap: 6px;
     }
 
     .description-modal-content {
@@ -659,14 +666,15 @@ button:focus-visible {
     }
 
     .description-modal-close {
-        flex-basis: 36px;
+        top: 8px;
+        right: 8px;
         width: 36px;
         height: 36px;
         font-size: 27px;
     }
 
     .description-modal-title {
-        padding: 20px 20px 10px;
+        padding: 20px 55px 10px 20px;
         font-size: 18px;
     }
 

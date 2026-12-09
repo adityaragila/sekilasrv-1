@@ -139,7 +139,21 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Chat Editor Via WhatsApp
+
+                            <!-- logo whatsapp -->
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.96L2 22l5.27-1.38a9.9 9.9 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.69-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.17c-.25-.13-1.48-.73-1.71-.81-.23-.08-.4-.13-.57.13-.17.25-.65.81-.8.98-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-.1-.74-.66-1.23-1.48-1.38-1.73-.15-.25-.02-.39.11-.52.11-.11.25-.3.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.37-.78-1.88-.2-.49-.41-.42-.57-.43h-.49c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.61c.13.17 1.77 2.71 4.3 3.8.6.26 1.07.42 1.44.54.6.19 1.15.16 1.58.1.48-.07 1.48-.61 1.69-1.2.21-.59.21-1.09.15-1.2-.06-.11-.23-.17-.48-.3z"/>
+                            </svg>
+
+                            <span>Chat Editor Via WhatsApp</span>
+
                         </a>
 
                     <?php endif; ?>
@@ -153,7 +167,21 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Kunjungi Instagram Editor
+
+                            <!-- logo instagram -->
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                width="18"
+                                height="18"
+                                fill="currentColor"
+                                aria-hidden="true"
+                            >
+                                <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+                            </svg>
+
+                            <span>Kunjungi Instagram Editor</span>
+
                         </a>
 
                     <?php endif; ?>
@@ -172,7 +200,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         type="text"
                         id="search-input"
                         class="search-input"
-                        placeholder="🔍 Cari nama jasa"
+                        placeholder="🔍 Cari jasa"
                         autocomplete="off"
                     >
 
@@ -205,10 +233,24 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                         <?php foreach ($data_jasa as $jasa): ?>
 
+                            <?php
+                            // menyiapkan harga untuk pencarian
+                            $harga_asli = (string) $jasa['harga_jasa'];
+
+                            $harga_format = number_format(
+                                (float) $jasa['harga_jasa'],
+                                0,
+                                ',',
+                                '.'
+                            );
+                            ?>
+
                             <!-- kartu informasi detail jasa -->
                             <div
                                 class="service-card"
                                 data-nama="<?= e($jasa['nama_jasa']) ?>"
+                                data-harga="<?= e($harga_asli . ' ' . $harga_format . ' rp ' . 'rp ' . $harga_format) ?>"
+                                data-estimasi="<?= e($jasa['estimasi_pengerjaan']) ?>"
                             >
 
                                 <!-- gambar portofolio jasa -->
@@ -267,12 +309,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <strong>Harga Jasa:</strong><br>
 
-                                        Rp <?= number_format(
-                                            (float) $jasa['harga_jasa'],
-                                            0,
-                                            ',',
-                                            '.'
-                                        ) ?>
+                                        Rp <?= $harga_format ?>
 
                                     </p>
 
@@ -281,7 +318,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <strong>Estimasi Pengerjaan:</strong><br>
 
-                                        <?= e($jasa['estimasi_pengerjaan']) ?> hari
+                                        <?= e($jasa['estimasi_pengerjaan']) ?>
 
                                     </p>
 
@@ -304,24 +341,8 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- popup untuk menampilkan deskripsi jasa secara lengkap -->
     <div class="description-modal" id="description-modal">
 
-        <!-- pembungkus kotak deskripsi dan tombol tutup -->
-        <div class="description-modal-wrapper">
-
-            <!-- kotak isi deskripsi -->
-            <div class="description-modal-content">
-
-                <!-- judul popup deskripsi -->
-                <h2 class="description-modal-title">
-                    Deskripsi Jasa
-                </h2>
-
-                <!-- tempat menampilkan deskripsi lengkap -->
-                <div
-                    class="description-modal-body"
-                    id="deskripsi-lengkap"
-                ></div>
-
-            </div>
+        <!-- kotak isi deskripsi -->
+        <div class="description-modal-content">
 
             <!-- tombol untuk menutup popup deskripsi -->
             <button
@@ -332,6 +353,17 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
             >
                 &times;
             </button>
+
+            <!-- judul popup deskripsi -->
+            <h2 class="description-modal-title">
+                Deskripsi Jasa
+            </h2>
+
+            <!-- tempat menampilkan deskripsi lengkap -->
+            <div
+                class="description-modal-body"
+                id="deskripsi-lengkap"
+            ></div>
 
         </div>
 
@@ -388,12 +420,20 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 // menghitung jumlah jasa yang ditemukan
                 let jumlahDitemukan = 0;
 
-                // memeriksa nama setiap jasa
+                // memeriksa informasi setiap jasa
                 serviceCards.forEach(function (card) {
 
-                    const namaJasa = card.dataset.nama.toLowerCase();
+                    const namaJasa = (card.dataset.nama || '').toLowerCase();
+                    const hargaJasa = (card.dataset.harga || '').toLowerCase();
+                    const estimasi = (card.dataset.estimasi || '').toLowerCase();
 
-                    if (namaJasa.includes(kataKunci)) {
+                    // memeriksa kecocokan nama, harga, dan estimasi
+                    const cocok =
+                        namaJasa.includes(kataKunci) ||
+                        hargaJasa.includes(kataKunci) ||
+                        estimasi.includes(kataKunci);
+
+                    if (cocok) {
 
                         // menampilkan kartu jasa yang sesuai
                         card.style.display = 'flex';

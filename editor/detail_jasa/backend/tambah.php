@@ -156,37 +156,40 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
                 </div>
 
-                <!-- input harga jasa -->
-                <div class="form-group">
+                <!-- input harga dan estimasi pengerjaan -->
+                <div class="form-row">
 
-                    <input
-                        type="number"
-                        id="harga"
-                        name="harga"
-                        min="0"
-                        max="2147483647"
-                        step="1"
-                        value="<?= e($old['harga'] ?? '') ?>"
-                        placeholder="Harga Jasa"
-                        required
-                    >
+                    <!-- input harga jasa -->
+                    <div class="form-group form-row-group">
 
-                </div>
+                        <input
+                            type="number"
+                            id="harga"
+                            name="harga"
+                            min="0"
+                            max="2147483647"
+                            step="1"
+                            value="<?= e($old['harga'] ?? '') ?>"
+                            placeholder="Harga Jasa"
+                            required
+                        >
 
-                <!-- input estimasi pengerjaan -->
-                <div class="form-group">
+                    </div>
 
-                    <input
-                        type="number"
-                        id="estimasi_pengerjaan"
-                        name="estimasi_pengerjaan"
-                        min="1"
-                        max="2147483647"
-                        step="1"
-                        value="<?= e($old['estimasi_pengerjaan'] ?? '') ?>"
-                        placeholder="Estimasi Pengerjaan (Hari)"
-                        required
-                    >
+                    <!-- input estimasi pengerjaan -->
+                    <div class="form-group form-row-group">
+
+                        <input
+                            type="text"
+                            id="estimasi_pengerjaan"
+                            name="estimasi_pengerjaan"
+                            maxlength="30"
+                            value="<?= e($old['estimasi_pengerjaan'] ?? '') ?>"
+                            placeholder="Estimasi Pengerjaan"
+                            required
+                        >
+
+                    </div>
 
                 </div>
 

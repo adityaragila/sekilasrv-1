@@ -83,15 +83,34 @@ try {
         $id_kategori_jasa
     ]);
 
+    // memastikan data jasa berhasil dihapus
+    if ($stmt->rowCount() !== 1) {
+        throw new Exception('Data jasa gagal dihapus.');
+    }
+
     // menyimpan perubahan database
     $pdo->commit();
 
     // menghapus file gambar dari folder penyimpanan
     if (!empty($gambar)) {
-        $lokasi_file = __DIR__ . '/../../' . $gambar;
 
-        if (is_file($lokasi_file)) {
-            unlink($lokasi_file);
+        // menentukan lokasi folder gambar yang benar
+        $folder_gambar = dirname(__DIR__, 2) . '/gambar_portofolio/';
+
+        // mengambil nama file dari path gambar
+        $nama_file = basename(str_replace('\\', '/', $gambar));
+
+        // memastikan gambar berasal dari folder portofolio
+        if (
+            str_starts_with($gambar, 'editor/gambar_portofolio/') &&
+            $nama_file !== ''
+        ) {
+            $lokasi_file = $folder_gambar . $nama_file;
+
+            // menghapus gambar jika file masih tersedia
+            if (is_file($lokasi_file) && !unlink($lokasi_file)) {
+                error_log('Gagal menghapus gambar: ' . $lokasi_file);
+            }
         }
     }
 

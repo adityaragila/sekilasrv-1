@@ -16,4 +16,4 @@ after insert on kategori_jasa
 for each row
 execute function buat_statistik_kategori();
 
--- Berjalan otomatis ketika menambahkan kategori jasa yang baru melalui proses tambah kategori
+-- berjalan otomatis ketika menambahkan kategori jasa yang baru melalui proses tambah kategori

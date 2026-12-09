@@ -1,4 +1,3 @@
--- membuat tabel editor
 create table editor (
 
     id_editor serial primary key,

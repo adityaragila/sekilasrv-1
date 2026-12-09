@@ -100,7 +100,7 @@ body {
     width: 100%;
 }
 
-/* kelompok input dan tombol form */
+/* kelompok input dan tombol batal edit */
 .management-form {
     display: flex;
     flex-direction: row;
@@ -112,6 +112,7 @@ body {
 /* kolom input kategori jasa */
 .management-form input {
     min-width: 0;
+    flex: none;
     width: 50%;
     padding: 12px 14px;
     background: #22262F;
@@ -149,8 +150,9 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: calc(50% - 10px);
+    width: 50%;
     min-height: 38px;
+    margin-top: 10px;
     padding: 10px;
     background: #1877F2;
     border: none;
@@ -167,12 +169,13 @@ a {
 
 /* tombol batal edit */
 .cancel-edit-btn {
-    display: flex;
+    display: inline-flex;
+    flex: 0 0 auto;
     justify-content: center;
     align-items: center;
-    width: 50%;
+    width: max-content;
     min-height: 38px;
-    padding: 10px;
+    padding: 10px 14px;
     background: #22262F;
     color: white;
     border: 1px solid #383D49;
@@ -414,6 +417,14 @@ a {
     line-height: 1.6;
 }
 
+/* memperbesar tulisan kategori jasa tidak ditemukan */
+.empty-message.search-empty {
+    width: 100%;
+    align-self: stretch;
+    margin-top: 4px;
+    font-size: 18px;
+}
+
 /* latar belakang pop-up statistik */
 .statistics-modal {
     position: relative;
@@ -593,7 +604,7 @@ a:focus-visible {
         gap: 6px;
     }
 
-    /* mempertahankan input dan tombol tambah dalam satu baris */
+    /* mempertahankan input dan tombol batal edit dalam satu baris */
     .management-form {
         flex-direction: row;
         align-items: center;
@@ -602,21 +613,27 @@ a:focus-visible {
     }
 
     .management-form input {
+        flex: none;
+        min-width: 0;
         width: 50%;
         padding: 11px 8px;
         font-size: 12px;
     }
 
-    .management-form .submit-btn {
-        width: calc(50% - 8px);
+    /* menyesuaikan tombol batal edit pada smartphone */
+    .management-form .cancel-edit-btn {
+        flex: 0 0 auto;
+        width: max-content;
         min-height: 36px;
-        padding: 8px 5px;
+        padding: 8px 10px;
         font-size: 10px;
     }
 
-    .cancel-edit-btn {
+    /* mempertahankan lebar tombol tambah dan simpan sebesar 50% */
+    .management-left .submit-btn {
         width: 50%;
         min-height: 36px;
+        margin-top: 8px;
         padding: 8px 5px;
         font-size: 10px;
     }

@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf_token = $_POST['csrf_token'] ?? '';
 
     // memeriksa validitas token keamanan
-    if (!hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+    if (!is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
         die('Token keamanan tidak valid.');
     }
 
@@ -156,6 +156,28 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/dashboard.css">
+
+    <!-- mengatur posisi dan ukuran tombol tutup popup -->
+    <style>
+        .description-modal-content {
+            position: relative;
+        }
+
+        .description-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+        }
+    </style>
 
 </head>
 
@@ -322,7 +344,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <!-- pesan jika belum ada jasa -->
                     <div class="empty-message" id="empty-message">
 
-                        <h3>Belum ada detail jasa yang tersedia.</h3>
+                        <h3>Jasa belum tersedia</h3>
 
                     </div>
 
@@ -430,7 +452,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <strong>Estimasi Pengerjaan:</strong><br>
 
-                                        <?= e($jasa['estimasi_pengerjaan']) ?> Hari
+                                        <?= e($jasa['estimasi_pengerjaan']) ?>
 
                                     </p>
 
@@ -504,24 +526,8 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- popup untuk menampilkan deskripsi jasa secara lengkap -->
     <div class="description-modal" id="description-modal">
 
-        <!-- pembungkus kotak deskripsi dan tombol tutup -->
-        <div class="description-modal-wrapper">
-
-            <!-- kotak isi deskripsi -->
-            <div class="description-modal-content">
-
-                <!-- judul popup deskripsi -->
-                <h2 class="description-modal-title">
-                    Deskripsi Jasa
-                </h2>
-
-                <!-- tempat menampilkan deskripsi lengkap -->
-                <div
-                    class="description-modal-body"
-                    id="deskripsi-lengkap"
-                ></div>
-
-            </div>
+        <!-- kotak isi deskripsi -->
+        <div class="description-modal-content">
 
             <!-- tombol untuk menutup popup deskripsi -->
             <button
@@ -532,6 +538,17 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
             >
                 &times;
             </button>
+
+            <!-- judul popup deskripsi -->
+            <h2 class="description-modal-title">
+                Deskripsi Jasa
+            </h2>
+
+            <!-- tempat menampilkan deskripsi lengkap -->
+            <div
+                class="description-modal-body"
+                id="deskripsi-lengkap"
+            ></div>
 
         </div>
 
@@ -712,7 +729,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         }
 
-        // menutup lightbox menggunakan tombol escape
+        // menutup popup menggunakan tombol escape
         document.addEventListener('keydown', function(event) {
 
             if (event.key === 'Escape') {

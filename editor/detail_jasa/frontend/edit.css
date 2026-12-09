@@ -98,9 +98,21 @@ body {
     border-color: #1877F2;
 }
 
+/* menghilangkan tombol naik turun pada input angka */
+.form-group input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.form-group input[type="number"]::-webkit-inner-spin-button,
+.form-group input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
 /* ukuran dan desain textarea */
 .form-group textarea {
-    resize: vertical;
+    resize: none;
     min-height: 110px;
     line-height: 1.5;
 }
@@ -170,18 +182,18 @@ body {
     line-height: 1.5;
 }
 
-/* baris input data jasa */
+/* baris input harga dan estimasi pengerjaan */
 .form-row {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
     width: 100%;
-    clear: both;
-    margin-top: 17px;
 }
 
+/* kelompok input di dalam baris */
 .form-row .form-group {
     min-width: 0;
+    margin-bottom: 17px;
 }
 
 /* jarak daftar gambar portofolio */
@@ -285,9 +297,11 @@ body {
     cursor: pointer;
 }
 
-.lightbox-close:hover {
-    background: #D93636;
-    border-color: #D93636;
+/* efek hover dan saat tombol x ditekan */
+.lightbox-close:hover,
+.lightbox-close:active {
+    background: #383D49;
+    border-color: #383D49;
 }
 
 /* posisi tombol simpan perubahan jasa */
@@ -345,6 +359,7 @@ button:focus-visible {
         gap: 10px;
     }
 
+    /* menyusun input harga dan estimasi ke bawah */
     .form-row {
         grid-template-columns: 1fr;
         gap: 0;

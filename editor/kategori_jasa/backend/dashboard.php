@@ -190,18 +190,19 @@ function e($nilai)
                                         required
                                     >
 
-                                    <button type="submit" class="submit-btn">
-                                        Simpan Perubahan
-                                    </button>
+                                    <!-- tombol batal edit di samping input -->
+                                    <a href="dashboard.php" class="cancel-edit-btn">
+                                        Batal Edit
+                                    </a>
 
                                 </div>
 
-                            </form>
+                                <!-- tombol simpan perubahan di bawah input -->
+                                <button type="submit" class="submit-btn">
+                                    Simpan Perubahan
+                                </button>
 
-                            <!-- tombol batal edit -->
-                            <a href="dashboard.php" class="cancel-edit-btn">
-                                Batal Edit
-                            </a>
+                            </form>
 
                         <?php else: ?>
 
@@ -219,11 +220,12 @@ function e($nilai)
                                         required
                                     >
 
-                                    <button type="submit" class="submit-btn">
-                                        Tambah
-                                    </button>
-
                                 </div>
+
+                                <!-- tombol tambah di bawah input -->
+                                <button type="submit" class="submit-btn">
+                                    Tambah
+                                </button>
 
                             </form>
 

@@ -97,31 +97,16 @@ if (
 // mengubah harga menjadi tipe integer
 $harga_db = (int) $harga_normal;
 
-// memeriksa format estimasi pengerjaan agar hanya berisi angka
-if (!preg_match('/^\d+$/D', $estimasi)) {
-    kembaliDenganError($id_kategori_jasa, $old);
-}
-
-// memeriksa batas minimum dan maksimum estimasi pengerjaan
-$estimasi_normal = ltrim($estimasi, '0');
-
-if ($estimasi_normal === '') {
-    $estimasi_normal = '0';
-}
-
+// memeriksa kelengkapan dan panjang estimasi pengerjaan
 if (
-    $estimasi_normal === '0' ||
-    strlen($estimasi_normal) > 10 ||
-    (
-        strlen($estimasi_normal) === 10 &&
-        strcmp($estimasi_normal, '2147483647') > 0
-    )
+    $estimasi === '' ||
+    mb_strlen($estimasi) > 30
 ) {
     kembaliDenganError($id_kategori_jasa, $old);
 }
 
-// mengubah estimasi pengerjaan menjadi tipe integer
-$estimasi_db = (int) $estimasi_normal;
+// menyimpan estimasi pengerjaan sebagai teks
+$estimasi_db = $estimasi;
 
 // memeriksa keberadaan kategori jasa di database
 $stmt = $pdo->prepare("

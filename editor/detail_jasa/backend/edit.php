@@ -178,37 +178,40 @@ $gambar_awal = !empty($jasa['gambar_portofolio'])
 
                 </div>
 
-                <!-- input untuk mengubah harga jasa -->
-                <div class="form-group">
+                <!-- baris input harga dan estimasi pengerjaan -->
+                <div class="form-row">
 
-                    <input
-                        type="number"
-                        id="harga"
-                        name="harga"
-                        min="1"
-                        max="2147483647"
-                        step="1"
-                        value="<?= e($jasa['harga_jasa']) ?>"
-                        placeholder="Harga Jasa"
-                        required
-                    >
+                    <!-- input untuk mengubah harga jasa -->
+                    <div class="form-group">
 
-                </div>
+                        <input
+                            type="number"
+                            id="harga"
+                            name="harga"
+                            min="1"
+                            max="2147483647"
+                            step="1"
+                            value="<?= e($jasa['harga_jasa']) ?>"
+                            placeholder="Harga Jasa"
+                            required
+                        >
 
-                <!-- input untuk mengubah estimasi pengerjaan -->
-                <div class="form-group">
+                    </div>
 
-                    <input
-                        type="number"
-                        id="estimasi_pengerjaan"
-                        name="estimasi_pengerjaan"
-                        min="1"
-                        max="2147483647"
-                        step="1"
-                        value="<?= e($jasa['estimasi_pengerjaan']) ?>"
-                        placeholder="Estimasi Pengerjaan (Hari)"
-                        required
-                    >
+                    <!-- input untuk mengubah estimasi pengerjaan -->
+                    <div class="form-group">
+
+                        <input
+                            type="text"
+                            id="estimasi_pengerjaan"
+                            name="estimasi_pengerjaan"
+                            maxlength="30"
+                            value="<?= e($jasa['estimasi_pengerjaan']) ?>"
+                            placeholder="Estimasi Pengerjaan"
+                            required
+                        >
+
+                    </div>
 
                 </div>
 
