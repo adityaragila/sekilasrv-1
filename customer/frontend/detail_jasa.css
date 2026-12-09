@@ -25,11 +25,10 @@ body {
     justify-content: flex-start;
 }
 
-/* layout halaman detail jasa */
+/* mengatur layout panel informasi dan daftar jasa */
 .dashboard-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
     align-items: start;
     gap: 20px;
     width: 100%;
@@ -38,12 +37,15 @@ body {
 /* panel informasi halaman */
 .action-header {
     display: flex;
-    justify-content: flex-start;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
+    column-gap: 20px;
+    row-gap: 15px;
     width: fit-content;
     max-width: 100%;
     min-width: 0;
-    padding: 20px 25px;
+    padding: 20px;
     margin: 0 auto;
     background: #1E222B;
     border: 1px solid #383D49;
@@ -82,7 +84,7 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-left: 30px;
+    margin-left: 0;
     min-width: 0;
 }
 
@@ -348,9 +350,11 @@ body {
     max-width: 600px;
     max-height: 80vh;
     background: #1E222B;
-    border: 1px solid #383D49;
+    border: none;
     border-radius: 7px;
     overflow: hidden;
+    outline: none;
+    box-shadow: none;
 }
 
 /* tombol x di pojok kanan atas popup */
@@ -375,18 +379,23 @@ body {
     cursor: pointer;
     appearance: none;
     -webkit-appearance: none;
+    outline: none;
+    box-shadow: none;
 }
 
 /* efek hover dan saat tombol x ditekan */
 .description-modal-close:hover,
 .description-modal-close:active {
     background: #383D49;
+    color: #FFFFFF;
     border-color: #383D49;
 }
 
 /* menghilangkan garis fokus tombol x */
+.description-modal-close:focus,
 .description-modal-close:focus-visible {
-    outline: none;
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 /* judul popup deskripsi jasa */
@@ -524,6 +533,15 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
+/* menghilangkan outline dan border popup deskripsi */
+.description-modal-content,
+.description-modal-content:focus,
+.description-modal-content:focus-visible {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
 /* menyesuaikan tampilan pada layar sedang */
 @media (max-width: 1200px) {
 
@@ -583,13 +601,11 @@ button:focus-visible {
     }
 
     .action-header {
-        justify-self: stretch;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         width: 100%;
         padding: 18px;
-        margin: 0;
-        gap: 16px;
+        gap: 12px;
     }
 
     .page-header {

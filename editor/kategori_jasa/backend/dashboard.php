@@ -130,34 +130,13 @@ function e($nilai)
     <!-- container utama halaman -->
     <div class="page-container">
 
+        <!-- satu kartu utama pengelolaan kategori jasa -->
         <div class="content-container">
 
-            <!-- tombol navigasi di luar kartu utama -->
-            <div class="management-right">
+            <!-- sidebar pengelolaan kategori jasa -->
+            <aside class="management-sidebar">
 
-                <a
-                    href="../../../customer/backend/kategori_jasa.php"
-                    class="back-btn"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Cek Halaman Customer
-                </a>
-
-                <button
-                    type="button"
-                    class="statistics-btn"
-                    id="openStatistics"
-                >
-                    Lihat Statistik Kunjungan
-                </button>
-
-            </div>
-
-            <!-- kartu utama pengelolaan kategori jasa -->
-            <div class="category-card">
-
-                <div class="card-header">
+                <div class="sidebar-header">
 
                     <h1 class="title">Kelola Kategori Jasa</h1>
 
@@ -190,14 +169,14 @@ function e($nilai)
                                         required
                                     >
 
-                                    <!-- tombol batal edit di samping input -->
+                                    <!-- tombol batal edit -->
                                     <a href="dashboard.php" class="cancel-edit-btn">
                                         Batal Edit
                                     </a>
 
                                 </div>
 
-                                <!-- tombol simpan perubahan di bawah input -->
+                                <!-- tombol simpan perubahan -->
                                 <button type="submit" class="submit-btn">
                                     Simpan Perubahan
                                 </button>
@@ -222,7 +201,7 @@ function e($nilai)
 
                                 </div>
 
-                                <!-- tombol tambah di bawah input -->
+                                <!-- tombol tambah -->
                                 <button type="submit" class="submit-btn">
                                     Tambah
                                 </button>
@@ -235,121 +214,152 @@ function e($nilai)
 
                 </div>
 
-                <!-- menampilkan daftar kategori jasa -->
-                <div class="category-list" id="categoryList">
+                <!-- tombol navigasi -->
+                <div class="management-right">
 
-                    <!-- judul dan pencarian kategori jasa -->
-                    <div class="category-list-header">
+                    <a
+                        href="../../../customer/backend/kategori_jasa.php"
+                        class="back-btn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Cek Halaman Customer
+                    </a>
 
-                        <h2>Daftar Kategori Jasa</h2>
-
-                        <div class="search-container">
-
-                            <input
-                                type="text"
-                                id="searchKategori"
-                                class="search-input"
-                                placeholder="🔍 Cari kategori jasa"
-                                autocomplete="off"
-                            >
-
-                        </div>
-
-                        <!-- pesan jika pencarian tidak menemukan kategori -->
-                        <p class="empty-message search-empty" id="searchEmpty" hidden>
-                            Kategori jasa tidak ditemukan
-                        </p>
-
-                    </div>
-
-                    <?php if (!empty($daftarKategori)): ?>
-
-                        <div class="category-items" id="categoryItems">
-
-                            <?php $nomor = 1; ?>
-
-                            <?php foreach ($daftarKategori as $kategori): ?>
-
-                                <!-- kartu kategori jasa -->
-                                <div
-                                    class="category-item"
-                                    data-nomor="<?= $nomor ?>"
-                                >
-
-                                    <!-- informasi kategori jasa -->
-                                    <div class="category-info">
-
-                                        <span class="category-number">
-                                            <?= $nomor ?>.
-                                        </span>
-
-                                        <p class="category-name">
-                                            <?= e($kategori['nama_kategori']) ?>
-                                        </p>
-
-                                    </div>
-
-                                    <!-- tombol pengelolaan kategori jasa -->
-                                    <div class="category-actions">
-
-                                        <a
-                                            href="../../detail_jasa/backend/dashboard.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
-                                            class="manage-btn"
-                                        >
-                                            Kelola Jasa
-                                        </a>
-
-                                        <a
-                                            href="dashboard.php?id=<?= (int) $kategori['id_kategori_jasa'] ?>"
-                                            class="edit-btn"
-                                        >
-                                            Edit
-                                        </a>
-
-                                        <!-- form hapus kategori jasa -->
-                                        <form
-                                            action="proses_hapus.php"
-                                            method="POST"
-                                            onsubmit="return confirm('Apakah anda ingin menghapus kategori ini?')"
-                                        >
-
-                                            <input
-                                                type="hidden"
-                                                name="id_kategori_jasa"
-                                                value="<?= (int) $kategori['id_kategori_jasa'] ?>"
-                                            >
-
-                                            <button
-                                                type="submit"
-                                                class="delete-btn"
-                                            >
-                                                Hapus
-                                            </button>
-
-                                        </form>
-
-                                    </div>
-
-                                </div>
-
-                                <?php $nomor++; ?>
-
-                            <?php endforeach; ?>
-
-                        </div>
-
-                    <?php else: ?>
-
-                        <!-- pesan ketika belum ada kategori jasa -->
-                        <p class="empty-message">
-                            Belum ada kategori jasa yang tersedia.
-                        </p>
-
-                    <?php endif; ?>
+                    <button
+                        type="button"
+                        class="statistics-btn"
+                        id="openStatistics"
+                    >
+                        Lihat Statistik Kunjungan
+                    </button>
 
                 </div>
 
-            </div>
+            </aside>
+
+            <!-- bagian utama daftar kategori jasa -->
+            <main class="main-content">
+
+                <div class="category-card">
+
+                    <!-- menampilkan daftar kategori jasa -->
+                    <div class="category-list" id="categoryList">
+
+                        <!-- judul dan pencarian kategori jasa -->
+                        <div class="category-list-header">
+
+                            <h2>Daftar Kategori Jasa</h2>
+
+                            <div class="search-container">
+
+                                <input
+                                    type="text"
+                                    id="searchKategori"
+                                    class="search-input"
+                                    placeholder="🔍 Cari kategori jasa"
+                                    autocomplete="off"
+                                >
+
+                            </div>
+
+                            <!-- pesan jika pencarian tidak menemukan kategori -->
+                            <p class="empty-message search-empty" id="searchEmpty" hidden>
+                                Kategori jasa tidak ditemukan
+                            </p>
+
+                        </div>
+
+                        <?php if (!empty($daftarKategori)): ?>
+
+                            <div class="category-items" id="categoryItems">
+
+                                <?php $nomor = 1; ?>
+
+                                <?php foreach ($daftarKategori as $kategori): ?>
+
+                                    <!-- kartu kategori jasa -->
+                                    <div
+                                        class="category-item"
+                                        data-nomor="<?= $nomor ?>"
+                                    >
+
+                                        <!-- informasi kategori jasa -->
+                                        <div class="category-info">
+
+                                            <span class="category-number">
+                                                <?= $nomor ?>.
+                                            </span>
+
+                                            <p class="category-name">
+                                                <?= e($kategori['nama_kategori']) ?>
+                                            </p>
+
+                                        </div>
+
+                                        <!-- tombol pengelolaan kategori jasa -->
+                                        <div class="category-actions">
+
+                                            <a
+                                                href="../../detail_jasa/backend/dashboard.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                                class="manage-btn"
+                                            >
+                                                Kelola Jasa
+                                            </a>
+
+                                            <a
+                                                href="dashboard.php?id=<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                                class="edit-btn"
+                                            >
+                                                Edit
+                                            </a>
+
+                                            <!-- form hapus kategori jasa -->
+                                            <form
+                                                action="proses_hapus.php"
+                                                method="POST"
+                                                onsubmit="return confirm('Apakah anda ingin menghapus kategori ini?')"
+                                            >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="id_kategori_jasa"
+                                                    value="<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                                >
+
+                                                <button
+                                                    type="submit"
+                                                    class="delete-btn"
+                                                >
+                                                    Hapus
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+
+                                    <?php $nomor++; ?>
+
+                                <?php endforeach; ?>
+
+                            </div>
+
+                        <?php else: ?>
+
+                            <!-- pesan ketika belum ada kategori jasa -->
+                            <p class="empty-message">
+                                Belum ada kategori jasa yang tersedia.
+                            </p>
+
+                        <?php endif; ?>
+
+                    </div>
+
+                </div>
+
+            </main>
 
         </div>
 
@@ -358,7 +368,7 @@ function e($nilai)
     <!-- pop-up statistik kunjungan kategori jasa -->
     <dialog class="statistics-modal" id="statisticsModal">
 
-        <!-- tombol tutup pop-up di dalam pojok kanan atas -->
+        <!-- tombol tutup pop-up -->
         <button
             type="button"
             class="statistics-close"

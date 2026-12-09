@@ -211,7 +211,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <!-- pesan jika belum ada jasa -->
                     <div class="empty-message" id="empty-message">
 
-                        <h3>Belum ada detail jasa yang tersedia.</h3>
+                        <h3>Jasa belum tersedia</h3>
 
                     </div>
 
