@@ -10,6 +10,10 @@
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/login.css">
+    <!-- logo, tema dark/light -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo-mark.svg">
+    <link rel="stylesheet" href="../../../assets/tema/tema.css">
+    <script src="../../../assets/tema/tema.js"></script>
 </head>
 
 <body>

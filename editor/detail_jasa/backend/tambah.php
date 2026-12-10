@@ -67,6 +67,10 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
     <!-- menghubungkan halaman dengan file css -->
     <link rel="stylesheet" href="../frontend/tambah.css">
+    <!-- logo, tema dark/light -->
+    <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo-mark.svg">
+    <link rel="stylesheet" href="../../../assets/tema/tema.css">
+    <script src="../../../assets/tema/tema.js"></script>
 
 </head>
 
