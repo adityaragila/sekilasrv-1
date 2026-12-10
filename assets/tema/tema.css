@@ -1,0 +1,94 @@
+/* font: Bodoni Moda (judul), Instrument Sans (teks), JetBrains Mono (label) */
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+/* variabel warna tema: dark (bawaan) */
+:root {
+    color-scheme: dark;
+    --bg: #171A21;
+    --surface: #1E222B;
+    --surface-2: #22262F;
+    --surface-3: #303540;
+    --border: #383D49;
+    --text: #FFFFFF;
+    --text-strong: #F3F4F6;
+    --text-soft: #D5D9E1;
+    --muted: #A0A5B1;
+    --placeholder: #777E8B;
+    --accent: #1877F2;
+    --font-serif: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+    --font-sans: "Instrument Sans", "TT Commons", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", Menlo, monospace;
+}
+
+/* variabel warna tema: light */
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #EEE9DF;
+    --surface: #F7F4EE;
+    --surface-2: #E8E2D7;
+    --surface-3: #DED7CA;
+    --border: #CBC3B4;
+    --text: #16181D;
+    --text-strong: #1B1D22;
+    --text-soft: #3B3E45;
+    --muted: #5C5F66;
+    --placeholder: #8C8A84;
+}
+
+/* transisi halus saat ganti tema */
+:root.tema-transisi,
+:root.tema-transisi * {
+    transition: background-color .25s ease, border-color .25s ease, color .25s ease !important;
+}
+
+/* font dasar untuk semua halaman */
+body {
+    font-family: var(--font-sans);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* judul halaman pakai serif */
+h1 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* tombol ganti tema */
+.tema-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--text);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.tema-toggle:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.tema-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* ikon yang tampil sesuai tema aktif */
+.tema-toggle .ikon-matahari { display: none; }
+:root[data-theme="light"] .tema-toggle .ikon-bulan { display: none; }
+:root[data-theme="light"] .tema-toggle .ikon-matahari { display: block; }

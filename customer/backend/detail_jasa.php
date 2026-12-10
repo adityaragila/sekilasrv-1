@@ -97,6 +97,10 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/detail_jasa.css">
+    <!-- logo, tema dark/light -->
+    <link rel="icon" type="image/svg+xml" href="../../assets/logo/logo-mark.svg">
+    <link rel="stylesheet" href="../../assets/tema/tema.css">
+    <script src="../../assets/tema/tema.js"></script>
 
 </head>
 

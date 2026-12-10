@@ -8,8 +8,8 @@
 /* mengatur tampilan dasar halaman */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #171A21;
-    color: #FFFFFF;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
 }
 
@@ -45,8 +45,8 @@ body {
     width: 100%;
     min-width: 0;
     padding: 20px;
-    background: #1E222B;
-    border: 1px solid #383D49;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 7px;
 }
 
@@ -69,7 +69,7 @@ body {
 }
 
 .page-header p {
-    color: #A0A5B1;
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.5;
     white-space: normal;
@@ -159,9 +159,9 @@ body {
     width: 100%;
     height: 39px;
     padding: 10px 10px 10px 38px;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-family: inherit;
     font-size: 12px;
@@ -169,7 +169,7 @@ body {
 }
 
 .whatsapp-form input[type="tel"]::placeholder {
-    color: #A0A5B1;
+    color: var(--muted);
     opacity: 1;
 }
 
@@ -215,9 +215,9 @@ body {
     width: 100%;
     height: 39px;
     padding: 10px 10px 10px 38px;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-family: inherit;
     font-size: 12px;
@@ -225,7 +225,7 @@ body {
 }
 
 .instagram-form input[type="text"]::placeholder {
-    color: #A0A5B1;
+    color: var(--muted);
     opacity: 1;
 }
 
@@ -264,9 +264,9 @@ body {
     min-width: 0;
     min-height: 39px;
     padding: 10px 14px;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 7px;
     font-family: inherit;
     font-size: 12px;
@@ -279,7 +279,7 @@ body {
 }
 
 .customer-btn:hover {
-    background: #22262F;
+    background: var(--surface-2);
     border-color: #1877F2;
 }
 
@@ -334,9 +334,9 @@ body {
     max-width: 100%;
     height: 39px;
     padding: 10px;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-family: inherit;
     font-size: 14px;
@@ -344,12 +344,12 @@ body {
 }
 
 .search-input::placeholder {
-    color: #A0A5B1;
+    color: var(--muted);
     opacity: 1;
 }
 
 .search-input:focus {
-    color: #FFFFFF;
+    color: var(--text);
     border: 1px solid #1877F2;
     outline: none;
 }
@@ -382,8 +382,8 @@ body {
     min-width: 0;
     height: 100%;
     padding: 18px;
-    background: #1E222B;
-    border: 1px solid #383D49;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 7px;
 }
 
@@ -404,9 +404,9 @@ body {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: contain;
-    background: #1E222B;
+    background: var(--surface);
     border-radius: 5px;
-    border: 1px solid #383D49;
+    border: 1px solid var(--border);
     cursor: pointer;
 }
 
@@ -422,8 +422,8 @@ body {
     width: 100%;
     aspect-ratio: 16 / 9;
     padding: 10px;
-    background: #292F3A;
-    color: #A0A5B1;
+    background: var(--surface-3);
+    color: var(--muted);
     border-radius: 5px;
     font-size: 15px;
     text-align: center;
@@ -446,7 +446,7 @@ body {
     flex-direction: column;
     flex: 1;
     gap: 12px;
-    color: #D5D9E1;
+    color: var(--text-soft);
     line-height: 1.7;
     margin-top: 12px;
     font-size: 15px;
@@ -458,7 +458,7 @@ body {
 }
 
 .service-info strong {
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 15px;
 }
 
@@ -521,7 +521,7 @@ body {
     width: 100%;
     max-width: 600px;
     max-height: 80vh;
-    background: #1E222B;
+    background: var(--surface);
     border: none;
     border-radius: 7px;
     overflow: hidden;
@@ -536,9 +536,9 @@ body {
     width: 40px;
     height: 40px;
     padding: 0;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 30px;
@@ -548,14 +548,14 @@ body {
 
 .description-modal-close:hover,
 .description-modal-close:active {
-    background: #383D49;
-    border-color: #383D49;
+    background: var(--border);
+    border-color: var(--border);
 }
 
 /* judul popup deskripsi jasa */
 .description-modal-title {
     padding: 24px 24px 10px;
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 20px;
     font-weight: 600;
     border: none;
@@ -564,7 +564,7 @@ body {
 /* isi deskripsi jasa secara lengkap */
 .description-modal-body {
     padding: 10px 24px 24px;
-    color: #D5D9E1;
+    color: var(--text-soft);
     font-size: 16px;
     line-height: 1.8;
     white-space: pre-wrap;
@@ -624,8 +624,8 @@ body {
     width: 100%;
     min-width: 0;
     padding: 15px 20px;
-    background: #1E222B;
-    border: 1px solid #303642;
+    background: var(--surface);
+    border: 1px solid var(--surface-3);
     border-radius: 8px;
     text-align: center;
 }
@@ -633,7 +633,7 @@ body {
 /* mengatur ukuran teks pesan */
 .empty-message h3 {
     max-width: 100%;
-    color: #A0A5B1;
+    color: var(--muted);
     font-size: 18px;
     font-weight: normal;
     line-height: 1.5;
@@ -703,9 +703,9 @@ body {
     width: 40px;
     height: 40px;
     padding: 0;
-    background: #22262F;
+    background: var(--surface-2);
     color: #FFFFFF;
-    border: 1px solid #383D49;
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 30px;
@@ -716,8 +716,8 @@ body {
 /* efek abu-abu saat tombol x preview diarahkan atau ditekan */
 .lightbox-close:hover,
 .lightbox-close:active {
-    background: #383D49;
-    border-color: #383D49;
+    background: var(--border);
+    border-color: var(--border);
 }
 
 /* mengatur tampilan fokus pada tautan dan tombol */

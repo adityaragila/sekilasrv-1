@@ -8,8 +8,8 @@
 /* desain dasar halaman */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #171A21;
-    color: white;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
 }
 
@@ -46,10 +46,10 @@ body {
     width: auto;
     min-height: 38px;
     padding: 10px 15px;
-    background: #22262F;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 7px;
-    color: #FFFFFF;
+    color: var(--text);
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
@@ -58,7 +58,7 @@ body {
 
 /* efek hover tombol statistik */
 .statistics-btn:hover {
-    background: #22262F;
+    background: var(--surface-2);
     border-color: #1877F2;
 }
 
@@ -66,8 +66,8 @@ body {
 .category-card {
     width: 100%;
     padding: 24px;
-    background: #1E222B;
-    border: 1px solid #383D49;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
@@ -79,7 +79,7 @@ body {
 
 /* judul halaman */
 .title {
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 23px;
     font-weight: 600;
 }
@@ -111,10 +111,10 @@ body {
 .search-input {
     width: 100%;
     padding: 12px 14px;
-    background: #22262F;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 7px;
-    color: #FFFFFF;
+    color: var(--text);
     font-family: inherit;
     font-size: 14px;
     outline: none;
@@ -123,7 +123,7 @@ body {
 
 /* warna placeholder pencarian */
 .search-input::placeholder {
-    color: #777E8B;
+    color: var(--placeholder);
 }
 
 /* efek fokus input pencarian */
@@ -153,8 +153,8 @@ body {
     align-items: center;
     gap: 16px;
     padding: 16px;
-    background: #22262F;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 8px;
 }
 
@@ -169,14 +169,14 @@ body {
 
 /* nomor kategori */
 .category-number {
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 15px;
     font-weight: 500;
 }
 
 /* nama kategori */
 .category-name {
-    color: #F3F4F6;
+    color: var(--text-strong);
     font-size: 15px;
     font-weight: 500;
     overflow-wrap: anywhere;
@@ -225,10 +225,10 @@ body {
 .empty-message {
     width: 100%;
     padding: 15px;
-    background: #22262F;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    color: #A0A5B1;
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.6;
     text-align: center;
@@ -255,10 +255,10 @@ body {
     max-height: 80vh;
     margin: auto;
     padding: 0;
-    border: 1px solid #383D49;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: #1E222B;
-    color: #FFFFFF;
+    background: var(--surface);
+    color: var(--text);
 }
 
 /* latar belakang luar pop-up */
@@ -278,7 +278,7 @@ body {
 /* judul pop-up */
 .statistics-header h2 {
     margin: 0;
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 20px;
     font-weight: 600;
 }
@@ -294,10 +294,10 @@ body {
     width: 34px;
     height: 34px;
     padding: 0;
-    border: 1px solid #383D49;
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: #22262F;
-    color: #FFFFFF;
+    background: var(--surface-2);
+    color: var(--text);
     font-size: 25px;
     line-height: 1;
     cursor: pointer;
@@ -305,8 +305,8 @@ body {
 
 /* efek hover tombol tutup */
 .statistics-close:hover {
-    background: #383D49;
-    color: #FFFFFF;
+    background: var(--border);
+    color: var(--text);
 }
 
 /* isi pop-up */
@@ -327,14 +327,14 @@ body {
     width: 100%;
     box-sizing: border-box;
     padding: 11px 35px 11px 12px;
-    background-color: #22262F;
+    background-color: var(--surface-2);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 12px;
-    border: 1px solid #383D49;
+    border: 1px solid var(--border);
     border-radius: 7px;
-    color: #FFFFFF;
+    color: var(--text);
     font-family: inherit;
     font-size: 13px;
     outline: none;
@@ -363,9 +363,9 @@ body {
     align-items: center;
     gap: 15px;
     padding: 13px 15px;
-    border: 1px solid #383D49;
+    border: 1px solid var(--border);
     border-radius: 7px;
-    background: #22262F;
+    background: var(--surface-2);
 }
 
 /* informasi statistik */
@@ -377,7 +377,7 @@ body {
 /* nama kategori pada statistik */
 .statistics-name {
     margin: 0 0 6px;
-    color: #F3F4F6;
+    color: var(--text-strong);
     font-size: 14px;
     overflow-wrap: anywhere;
 }
@@ -385,7 +385,7 @@ body {
 /* jumlah kunjungan */
 .statistics-count {
     flex-shrink: 0;
-    color: #A0A5B1;
+    color: var(--muted);
     font-size: 14px;
     font-weight: 600;
 }

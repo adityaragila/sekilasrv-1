@@ -9,8 +9,8 @@
 body {
     min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-    background: #171A21;
-    color: #FFFFFF;
+    background: var(--bg);
+    color: var(--text);
 }
 
 /* container utama halaman login */
@@ -33,15 +33,15 @@ body {
     position: relative;
     width: 100%;
     padding: 35px;
-    background: #1E222B;
-    border: 1px solid #383D49;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
 /* judul halaman login */
 .login-card h1 {
     margin-bottom: 12px;
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 26px;
     font-weight: 600;
     text-align: center;
@@ -50,7 +50,7 @@ body {
 /* teks deskripsi halaman login */
 .subtitle {
     margin-bottom: 30px;
-    color: #A0A5B1;
+    color: var(--muted);
     font-size: 14px;
     line-height: 1.6;
     text-align: center;
@@ -67,9 +67,9 @@ body {
     width: 100%;
     min-height: 44px;
     padding: 12px 14px;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 7px;
     outline: none;
     font-family: inherit;
@@ -84,7 +84,7 @@ body {
 
 /* warna teks placeholder input */
 .form-group input::placeholder {
-    color: #777E8B;
+    color: var(--placeholder);
 }
 
 /* desain tombol login */
