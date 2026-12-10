@@ -3,13 +3,18 @@
 // menghubungkan halaman dengan database
 require_once '../../database/db_koneksi.php';
 
-// mengambil data kategori jasa dari database
+// mengambil data kategori jasa beserta jumlah kunjungan
 try {
 
     $query = $pdo->query("
-        select id_kategori_jasa, nama_kategori
-        from kategori_jasa
-        order by id_kategori_jasa asc
+        select
+            kj.id_kategori_jasa,
+            kj.nama_kategori,
+            coalesce(skj.jumlah_kunjungan, 0) as jumlah_kunjungan
+        from kategori_jasa kj
+        left join statistik_kategori_jasa skj
+            on kj.id_kategori_jasa = skj.id_kategori_jasa
+        order by kj.id_kategori_jasa asc
     ");
 
     $kategori_jasa = $query->fetchAll(PDO::FETCH_ASSOC);
@@ -21,7 +26,7 @@ try {
 
 }
 
-// mengamankan data sebelum ditampilkan ke halaman
+// mengamankan output html
 function e($nilai)
 {
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
@@ -38,7 +43,7 @@ function e($nilai)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Informasi Kategori Jasa</title>
+    <title>Kategori Jasa</title>
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/kategori_jasa.css">
@@ -53,8 +58,25 @@ function e($nilai)
         <!-- container konten -->
         <section class="content-container">
 
-            <!-- kartu daftar kategori jasa -->
-            <div class="category-card">
+            <?php if (!isset($error) && !empty($kategori_jasa)): ?>
+
+                <!-- tombol statistik di luar kotak daftar -->
+                <div class="statistics-button-container">
+
+                    <button
+                        type="button"
+                        class="statistics-btn"
+                        id="openStatistics"
+                    >
+                        Lihat Statistik Kunjungan
+                    </button>
+
+                </div>
+
+            <?php endif; ?>
+
+            <!-- kotak daftar kategori jasa -->
+            <section class="category-card">
 
                 <!-- bagian judul kartu -->
                 <div class="card-header">
@@ -63,15 +85,14 @@ function e($nilai)
 
                 </div>
 
-                <!-- menampilkan daftar kategori jika tidak terjadi kesalahan -->
                 <?php if (!isset($error)): ?>
 
                     <?php if (!empty($kategori_jasa)): ?>
 
                         <!-- daftar kategori jasa -->
-                        <div class="category-list" id="categoryList">
+                        <div class="category-list">
 
-                            <!-- bagian pencarian kategori jasa -->
+                            <!-- bagian pencarian kategori -->
                             <div class="category-list-header">
 
                                 <div class="search-container">
@@ -93,19 +114,20 @@ function e($nilai)
 
                             </div>
 
+                            <!-- daftar kategori -->
                             <div class="category-items" id="categoryItems">
 
                                 <?php $nomor = 1; ?>
 
-                                <!-- menampilkan setiap kategori jasa -->
                                 <?php foreach ($kategori_jasa as $kategori): ?>
 
+                                    <!-- kartu kategori jasa -->
                                     <div
                                         class="category-item"
                                         data-nomor="<?= $nomor ?>"
                                     >
 
-                                        <!-- informasi kategori -->
+                                        <!-- informasi kategori jasa -->
                                         <div class="category-info">
 
                                             <span class="category-number">
@@ -118,13 +140,17 @@ function e($nilai)
 
                                         </div>
 
-                                        <!-- tombol menuju halaman detail jasa -->
-                                        <a
-                                            href="detail_jasa.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
-                                            class="detail-btn"
-                                        >
-                                            Lihat Detail Jasa
-                                        </a>
+                                        <!-- tombol menuju detail jasa -->
+                                        <div class="category-actions">
+
+                                            <a
+                                                href="detail_jasa.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                                class="detail-btn"
+                                            >
+                                                Lihat Katalog Jasa
+                                            </a>
+
+                                        </div>
 
                                     </div>
 
@@ -154,13 +180,90 @@ function e($nilai)
 
                 <?php endif; ?>
 
-            </div>
+            </section>
 
         </section>
 
     </main>
 
-    <!-- fitur pencarian kategori berdasarkan nama dan nomor urut -->
+    <?php if (!isset($error) && !empty($kategori_jasa)): ?>
+
+        <!-- pop-up statistik kunjungan kategori jasa -->
+        <dialog class="statistics-modal" id="statisticsModal">
+
+            <!-- tombol tutup pop-up -->
+            <button
+                type="button"
+                class="statistics-close"
+                id="closeStatistics"
+                aria-label="Tutup statistik"
+            >
+                &times;
+            </button>
+
+            <div class="statistics-header">
+
+                <h2>Statistik Kunjungan</h2>
+
+            </div>
+
+            <div class="statistics-content">
+
+                <!-- pilihan pengurutan statistik -->
+                <div class="statistics-sort">
+
+                    <select id="sortStatistics">
+
+                        <option value="default">Default</option>
+                        <option value="highest">Kunjungan Terbanyak</option>
+                        <option value="lowest">Kunjungan Terdikit</option>
+
+                    </select>
+
+                </div>
+
+                <!-- daftar statistik -->
+                <div class="statistics-list" id="statisticsList">
+
+                    <?php $nomorStatistik = 0; ?>
+
+                    <?php foreach ($kategori_jasa as $kategori): ?>
+
+                        <!-- informasi kunjungan setiap kategori -->
+                        <div
+                            class="statistics-item"
+                            data-kunjungan="<?= (int) $kategori['jumlah_kunjungan'] ?>"
+                            data-urutan="<?= $nomorStatistik ?>"
+                        >
+
+                            <div class="statistics-info">
+
+                                <p class="statistics-name">
+                                    <?= e($kategori['nama_kategori']) ?>
+                                </p>
+
+                                <span class="statistics-count">
+                                    <?= number_format((int) $kategori['jumlah_kunjungan'], 0, ',', '.') ?>
+                                    kunjungan
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <?php $nomorStatistik++; ?>
+
+                    <?php endforeach; ?>
+
+                </div>
+
+            </div>
+
+        </dialog>
+
+    <?php endif; ?>
+
+    <!-- fitur pencarian dan pop-up statistik -->
     <script>
 
         // mengambil elemen halaman
@@ -189,7 +292,7 @@ function e($nilai)
                 // memeriksa setiap kategori
                 daftarItem.forEach(function (item) {
 
-                    // mengambil nomor urutan kategori
+                    // mengambil nomor kategori
                     const nomorKategori = item.dataset.nomor;
 
                     // mengambil nama kategori
@@ -238,6 +341,97 @@ function e($nilai)
                     // menyesuaikan posisi tanpa mengubah tinggi elemen
                     contentContainer.style.transform =
                         `translateY(${transformSebelumnya + selisihPosisi}px)`;
+
+                });
+
+            });
+
+        }
+
+        // mengambil elemen pop-up statistik
+        const statisticsModal = document.getElementById('statisticsModal');
+        const openStatistics = document.getElementById('openStatistics');
+        const closeStatistics = document.getElementById('closeStatistics');
+
+        // membuka pop-up statistik
+        if (openStatistics && statisticsModal) {
+
+            openStatistics.addEventListener('click', function () {
+
+                statisticsModal.showModal();
+
+            });
+
+        }
+
+        // menutup pop-up melalui tombol x
+        if (closeStatistics && statisticsModal) {
+
+            closeStatistics.addEventListener('click', function () {
+
+                statisticsModal.close();
+
+            });
+
+        }
+
+        // mencegah pop-up tertutup melalui tombol esc
+        if (statisticsModal) {
+
+            statisticsModal.addEventListener('cancel', function (event) {
+
+                event.preventDefault();
+
+            });
+
+        }
+
+        // mengambil elemen pengurutan statistik
+        const sortStatistics = document.getElementById('sortStatistics');
+        const statisticsList = document.getElementById('statisticsList');
+
+        // menjalankan pengurutan statistik
+        if (sortStatistics && statisticsList) {
+
+            sortStatistics.addEventListener('change', function () {
+
+                // mengambil seluruh item statistik
+                const daftarStatistik = Array.from(
+                    statisticsList.querySelectorAll('.statistics-item')
+                );
+
+                // mengambil pilihan pengurutan
+                const pilihan = this.value;
+
+                // mengurutkan statistik sesuai pilihan
+                daftarStatistik.sort(function (a, b) {
+
+                    const jumlahA = Number(a.dataset.kunjungan);
+                    const jumlahB = Number(b.dataset.kunjungan);
+
+                    const urutanA = Number(a.dataset.urutan);
+                    const urutanB = Number(b.dataset.urutan);
+
+                    if (pilihan === 'highest') {
+
+                        return jumlahB - jumlahA || urutanA - urutanB;
+
+                    }
+
+                    if (pilihan === 'lowest') {
+
+                        return jumlahA - jumlahB || urutanA - urutanB;
+
+                    }
+
+                    return urutanA - urutanB;
+
+                });
+
+                // menampilkan kembali item sesuai urutan baru
+                daftarStatistik.forEach(function (item) {
+
+                    statisticsList.appendChild(item);
 
                 });
 

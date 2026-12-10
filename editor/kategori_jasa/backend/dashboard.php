@@ -388,12 +388,31 @@ function e($nilai)
 
             <?php if (!empty($daftarKategori)): ?>
 
-                <div class="statistics-list">
+                <!-- pilihan pengurutan statistik -->
+                <div class="statistics-sort">
+
+                    <select id="sortStatistics">
+
+                        <option value="default">Default</option>
+                        <option value="highest">Kunjungan Terbanyak</option>
+                        <option value="lowest">Kunjungan Terdikit</option>
+
+                    </select>
+
+                </div>
+
+                <div class="statistics-list" id="statisticsList">
+
+                    <?php $nomorStatistik = 0; ?>
 
                     <?php foreach ($daftarKategori as $kategori): ?>
 
                         <!-- informasi kunjungan setiap kategori -->
-                        <div class="statistics-item">
+                        <div
+                            class="statistics-item"
+                            data-jumlah="<?= (int) $kategori['jumlah_kunjungan'] ?>"
+                            data-urutan="<?= $nomorStatistik ?>"
+                        >
 
                             <div class="statistics-info">
 
@@ -439,6 +458,8 @@ function e($nilai)
                             </form>
 
                         </div>
+
+                        <?php $nomorStatistik++; ?>
 
                     <?php endforeach; ?>
 
@@ -569,6 +590,53 @@ function e($nilai)
 
             statisticsModal.addEventListener('cancel', function (event) {
                 event.preventDefault();
+            });
+
+        }
+
+        // mengambil elemen pengurutan statistik
+        const sortStatistics = document.getElementById('sortStatistics');
+        const statisticsList = document.getElementById('statisticsList');
+
+        // menjalankan pengurutan statistik
+        if (sortStatistics && statisticsList) {
+
+            sortStatistics.addEventListener('change', function () {
+
+                // mengambil seluruh item statistik
+                const daftarStatistik = Array.from(
+                    statisticsList.querySelectorAll('.statistics-item')
+                );
+
+                // mengambil pilihan pengurutan
+                const pilihan = this.value;
+
+                // mengurutkan statistik sesuai pilihan
+                daftarStatistik.sort(function (a, b) {
+
+                    const jumlahA = Number(a.dataset.jumlah);
+                    const jumlahB = Number(b.dataset.jumlah);
+
+                    const urutanA = Number(a.dataset.urutan);
+                    const urutanB = Number(b.dataset.urutan);
+
+                    if (pilihan === 'highest') {
+                        return jumlahB - jumlahA || urutanA - urutanB;
+                    }
+
+                    if (pilihan === 'lowest') {
+                        return jumlahA - jumlahB || urutanA - urutanB;
+                    }
+
+                    return urutanA - urutanB;
+
+                });
+
+                // menampilkan kembali item sesuai urutan baru
+                daftarStatistik.forEach(function (item) {
+                    statisticsList.appendChild(item);
+                });
+
             });
 
         }

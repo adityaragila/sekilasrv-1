@@ -152,7 +152,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Kelola Detail Jasa</title>
+    <title>Kelola Jasa</title>
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/dashboard.css">
@@ -195,7 +195,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <!-- informasi halaman dan kategori jasa -->
                 <div class="page-header">
 
-                    <h1>Kelola Detail Jasa</h1>
+                    <h1>Kelola Jasa</h1>
 
                     <p>Kategori: <?= e($kategori['nama_kategori']) ?></p>
 
