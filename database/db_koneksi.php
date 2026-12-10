@@ -3,9 +3,9 @@
 // koneksi database
 $host = "localhost";
 $port = "5432";
-$dbname = "db_sekilasrv";
+$dbname = "db_sekilasrv_web";
 $user = "postgres";
-$password = "080421";
+$password = "aditya";
 
 // menghubungkan database
 try {

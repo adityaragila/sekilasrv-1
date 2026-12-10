@@ -67,7 +67,7 @@ $username_ig = ltrim(trim($editor['username_ig'] ?? ''), '@');
 
 // mengambil data jasa berdasarkan kategori
 $stmt = $pdo->prepare("
-    select
+    select 
         id_detail_jasa,
         nama_jasa,
         deskripsi_jasa,
